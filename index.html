@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F8F5EE">
+<title>Mohammad Joynal Abedin — Textile Engineering Portfolio</title>
+<meta name="description" content="Portfolio of Mohammad Joynal Abedin — Textile Engineering undergraduate at JTEC (BUTEX · 7th Semester, CGPA 3.26) with industrial training at KDS Textile Mills Ltd. (Unit 2), ISO-audited natural dyeing research, automation, and video editing.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+        colors: {
+          cream: '#F8F5EE',
+          ivory: '#FFFEFA',
+          sand: '#EFEAE0',
+          kds: '#00502D',
+          kdsDark: '#003B21',
+          kdsLight: '#0B6B40',
+          mint: '#E6F0EB',
+          ink: '#0F1C15',
+          body: '#2C3B33',
+          muted: '#516158',
+          line: '#DDD8C9',
+        }
+      }
+    }
+  }
+</script>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+<style>
+  :root {
+    --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html {
+    background-color: #F8F5EE;
+    color: #0F1C15;
+    scroll-padding-top: 5rem;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #F8F5EE;
+    color: #0F1C15;
+    max-width: 100%;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: #00502D;
+    color: #FFFFFF;
+  }
+
+  /* Soft luminous cream backdrop with whisper-subtle KDS green warmth */
+  .cream-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 850px 520px at 90% -5%, rgba(0, 80, 45, 0.06) 0%, transparent 62%),
+      radial-gradient(ellipse 720px 480px at 5% 15%, rgba(235, 226, 208, 0.55) 0%, transparent 60%),
+      linear-gradient(180deg, #F9F6F0 0%, #F6F2E9 55%, #F8F5EE 100%);
+    transform: translateZ(0);
+  }
+
+  /* Scroll progress bar */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    transform-origin: left center;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, #003B21 0%, #00502D 60%, #0B6B40 100%);
+    z-index: 70;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  /* Navbar */
+  .site-nav {
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .site-nav.is-scrolled {
+    background-color: rgba(248, 245, 238, 0.92);
+    border-bottom-color: #E2DDD0;
+    box-shadow: 0 10px 28px -22px rgba(0, 59, 33, 0.22);
+  }
+
+  .nav-link {
+    position: relative;
+    transition: color 0.25s ease;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 2px;
+    border-radius: 9999px;
+    background-color: #00502D;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.32s var(--ease-smooth);
+  }
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+  .nav-link.is-active {
+    color: #00502D;
+    font-weight: 600;
+  }
+
+  /* ---------- Clean Kinetic Line Reveal (Visible by default; animates safely with JS) ---------- */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+  }
+  .line-inner {
+    display: inline-block;
+    opacity: 1;
+    transform: none;
+    transition: transform 1.05s var(--ease-smooth), opacity 0.85s var(--ease-smooth);
+  }
+  .js-anim:not(.hero-ready) .line-inner {
+    transform: translate3d(0, 36px, 0);
+    opacity: 0;
+  }
+  .hero-ready .line-inner {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  .hero-ready .line-2 { transition-delay: 180ms; }
+
+  /* Decorative smooth underline reveal on section headings */
+  .heading-accent {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.25rem;
+  }
+  .heading-accent::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 3.25rem;
+    height: 3px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #00502D 0%, #0B6B40 100%);
+    transform-origin: left center;
+    transform: scaleX(1);
+    transition: transform 0.95s var(--ease-smooth) 160ms;
+  }
+  .js-anim .reveal:not(.is-in) .heading-accent::after {
+    transform: scaleX(0);
+  }
+  .reveal.is-in .heading-accent::after {
+    transform: scaleX(1);
+  }
+
+  /* ---------- Smooth Role Ticker ---------- */
+  .role-ticker-wrap {
+    display: inline-grid;
+    overflow: hidden;
+    vertical-align: bottom;
+    height: 1.45em;
+  }
+  .role-ticker-item {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translate3d(0, 65%, 0);
+    transition: opacity 0.5s var(--ease-smooth), transform 0.5s var(--ease-smooth);
+  }
+  .role-ticker-item.is-current {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  .role-ticker-item.is-exit {
+    opacity: 0;
+    transform: translate3d(0, -65%, 0);
+  }
+
+  /* ---------- Rotating Circular "Open To Work" Badge ---------- */
+  .spin-badge-wrap {
+    position: relative;
+    width: 144px;
+    height: 144px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .spin-badge {
+    position: absolute;
+    inset: 0;
+    animation: spinSlow 18s linear infinite;
+  }
+  .spin-badge-wrap:hover .spin-badge {
+    animation-duration: 5.5s;
+  }
+  .spin-badge-center {
+    position: relative;
+    z-index: 1;
+    width: 52px;
+    height: 52px;
+    border-radius: 9999px;
+    background: #00502D;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 26px -8px rgba(0, 80, 45, 0.45);
+    transition: transform 0.38s var(--ease-smooth), background-color 0.25s ease;
+  }
+  .spin-badge-wrap:hover .spin-badge-center {
+    transform: scale(1.1) rotate(45deg);
+    background: #003B21;
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* ---------- Continuous Single-Line Skills Marquee (Crisp White on KDS Green) ---------- */
+  .marquee-band {
+    mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  }
+  @keyframes marqueeSlide {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+  }
+  .marquee-track {
+    animation: marqueeSlide 32s linear infinite;
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+  .marquee-band:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* ---------- Smooth Scroll Reveal Cascade (Visible by default — zero blank screens on mobile) ---------- */
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.88s var(--ease-smooth), transform 0.88s var(--ease-smooth);
+  }
+  .js-anim .reveal:not(.is-in) {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  .js-anim .reveal.reveal-scale:not(.is-in) {
+    transform: translate3d(0, 16px, 0) scale(0.985);
+  }
+  .reveal.is-in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  .d-1 { transition-delay: 80ms; }
+  .d-2 { transition-delay: 160ms; }
+  .d-3 { transition-delay: 240ms; }
+
+  /* ---------- Soft Card Lift & Hover ---------- */
+  .soft-card {
+    transition: transform 0.38s var(--ease-smooth), border-color 0.3s ease, box-shadow 0.38s var(--ease-smooth);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .soft-card:hover {
+      transform: translate3d(0, -3px, 0);
+      border-color: rgba(0, 80, 45, 0.32);
+      box-shadow: 0 20px 44px -28px rgba(0, 59, 33, 0.22);
+    }
+  }
+
+  /* Magnetic buttons */
+  .magnetic {
+    transition: transform 0.3s var(--ease-smooth), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.25s ease;
+    will-change: transform;
+  }
+
+  /* Tabs & Animated Panels */
+  .tab-btn {
+    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+  }
+  .tab-btn.is-selected {
+    background-color: #00502D;
+    color: #FFFFFF;
+    border-color: #00502D;
+  }
+
+  @keyframes panelSlide {
+    from { opacity: 0; transform: translate3d(0, 8px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  .panel-animate {
+    animation: panelSlide 0.42s var(--ease-smooth) both;
+  }
+
+  .meter-fill {
+    transition: width 0.68s var(--ease-smooth);
+  }
+
+  /* Mobile Drawer */
+  .mobile-drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.36s var(--ease-smooth), opacity 0.26s ease;
+  }
+  .mobile-drawer.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .mobile-drawer > div { overflow: hidden; }
+
+  /* Back to Top & Toast */
+  .back-to-top {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.92);
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth), background-color 0.2s ease;
+  }
+  .back-to-top.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    pointer-events: auto;
+  }
+
+  .toast-banner {
+    opacity: 0;
+    transform: translate3d(-50%, 14px, 0);
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth);
+  }
+  .toast-banner.is-visible {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid #00502D;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .line-inner, .reveal { transition: none !important; opacity: 1 !important; transform: none !important; }
+    .spin-badge, .marquee-track { animation: none !important; }
+    .magnetic, .soft-card { transition: none !important; transform: none !important; }
+  }
+</style>
+</head>
+<body class="font-sans bg-cream text-ink">
+
+<div class="cream-backdrop" aria-hidden="true"></div>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+<div class="relative z-10">
+
+  <!-- NAVIGATION -->
+  <nav id="site-nav" class="site-nav fixed top-0 inset-x-0 z-50 bg-cream/80 backdrop-blur-xl border-b border-line/80">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3 min-w-0 group">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden ring-2 ring-kds/25 shrink-0">
+          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAFAAUADASIAAhEBAxEB/8QAHQAAAAcBAQEAAAAAAAAAAAAAAQIDBAUGBwAICf/EAEoQAAECBAQEAwUFBQYCCQUAAAECAwAEBREGEiExBxNBUSJhcQgUMoGRI0JSobEVYsHR8AkWM0Ny4VOCFzQ3OEVzdZLxlaOytNL/xAAbAQABBQEBAAAAAAAAAAAAAAAAAQIDBAYFB//EADURAAICAgEDAwEFBwMFAAAAAAABAgMEESESMUEFEyJRIzJxgbEGFGGRwdHwFUKhJDRSYuH/2gAMAwEAAhEDEQA/APnXH1U/snMPTUnwVxNVnEqSxPVlbDIULZsgBKh5G+8YTRP7LjFNOq7Ksc4zoWGqKhWZ95L6VuKQNwmx8JI69I1zjN7Z/D32beFcrw14KzDFaqctLGUaqMusLYkxaxdzjRxwm/pCD1xyzyl7fmNZbG3tUYqXJr5stTFIpyHAbpXlAJI8rkj5R9Ff7Nj/ALrWDP8Az3P/AMzHx6oNJqmOsYU6myqhOVqszyJZkvuZA7MOr0zKOwKjudo+4nsl8HKzwI4H4XwpWi0/V5AKXN8haS2HCsnKk31AB3gCPLPiNxB/7Q8Xf+uT/wD+wuPaH9lALY74jJ74fv8A/dEYT7WXs4Yj4A41XM4imZV44hmpupS6JZQVkbW8tQBI66x7L/s0/Z2xPgbD9cx3VEyyZXE1N92prLL6VqU3mvnX+E30sYPAke55Q4E+0zUfZq9ofEs6tS5nCtRq8wzV5DopHMIDyey09+wIj6H+09wFw/7XPB+QqNDmGH6yw0ioUCroOi0khRbV0yqF7jvaPmZ7W/s+Yi4B8Q2msQPSz7+JFTVUYRLKCg23zbZVEddYn+Antb434TYGnMDStSSijzSiuVecBU5JKV8QQeiVdu8Kot9ivbk146+0ZsX9pfMMP8NuEGHg+2KvIStpuVCwpbBSACFW2MeEZClsyYzgcxX4ldPSNN4tVKem5GWqlR94cbceUPeXiVlaj0ud4xudrT0zdKPs2/LciJvjA4rnkZz1H4x/z+ZMztaZlElN8y/wpiDm6zMTNwk8pP7u8MdzfrHQxzbL9GDTTzrbAJJNybmAMDHQw6IUx0DAQABAQaOSkqNgLwAFtDuUkFPqFxpDmQphdUCoRaqbSNvDAAzptI0GkWeQpHw6Q+p9KCbXTEultLIsIAG7EkhlOo1g7jgRtpHOu2hi89rAAd563WGT7+8FeesDrrDJ125gAM69e+usNHHbnWOWoq9YJbSABNRI2gA8CbEWMHKLwXl36Q9SaKV2HVfy1p/VBXWEu9Ne4hm5KqQe47w+CCk6fSDb+UP+Mzmf9Rg/+0P8/kRRQQdrxwaJ/lEitgK1GhhMtD0MRuLR1qMmvIW4vn6DTk2EAUdId8uClu+loaWhry4ME26QuGwDHZIACIBHmIUH6RwT5wbLeACPdq0++LO1GfeHZ2cdX+qjDVKQNEpCR+6LQJFjBki8ACrKlNKStClIWDdKkKKVA9wRqD5iJBNeqx/8Yqv/ANRf/wD7hgBCraesADiYnZqcymZm5mbKdAZmYW6R6ZibQvLVapoSG2KnUWm07JannkJT6AKAENW2i4qw26mHiG0tJsNB3h8Y7Obl5aoXTHmQZ15+YKVTM1Mza0iwXMvrdIHYFRNh6QwnqgGQUt2K+/QQM1NlV0o0HUxETS7A6w5y1xEq0YcrH7uRy/p/n6BatiKp1dhmVnJ56YlmCS00s+FB8hEXBlG6iYLER20klpAQBg0BAKARBm2lPLyIF1HW0Fh5SGw5UG21KyB0FsKPQkWEADI6G0BlvDxFMfXMrl22ytxslJtsLaXv0ES6sGTjcgqcK23GW1BLvJOdTdxe5A3FusKlsRtIr6GSsgAExL06llRBIiRbobMj43ptlLQsc5Nr3FwQOukScjMUpKkqRXJNS1aJZWwvwnupW1od0S+gnUn2F6ZR75QEE3284uslhCoMtNuLp0wltYzJUps2I7iK8/NN0+fRMsVNlyWUAstSyg4pA6gW/KNWwBiVNUk3p6Tdqk6wknImZWkryjpk/lpCOEkOSbKg6j3Q5FpLauoULGGzrto2Jjn1ydXOFVNcpYbHPCrF7MYlTwtwpXEslVOnpRL9rP09WbIf3gb3v5QzY9wkjzy89DNx25Mavi/gNP06pmWo005USoBSJd9lTbiUk7lR0jNcRYXquFZ0ytVlFyjw6K1B+cAwh3V3MIKF4cFF4LyxfaFAQy/WAKYcKReClsdoAG5QIHJaFCi0ApQAGusABAi0FUNddIByZSNoZPTwHWAB2VBHWAUAofxiJcn73F4KzVC0rxHMj9IljLwzi5GE4v3cfh/QkHF8vcad4TVMADQwrmRNNXBCkqiKm0rlV/uHYwko65RNiZiu+FnEh57xvHc/UaiIz3nzgfeLARGdQk+foNoMmYsIjQ+TpeDpe84AAeaKTAITcgxIvS/lpDTJkJFrQAckaw4aaKyEjTzhNpsqUABrEghAbT5dYfGOznZeUqF0x+8wUgNItsBDKZmCu6QbCDzL+fQbQzcXYXMLKXhEOJiOP21vMmJuqsLRGzbnS8On3dCYjXVZ1E9IjOuJmAMCY6AAto61+kHQgr2hZDPlAAilo9YVS3Y6XB6EQ4QwSbWiVpNPQZxlb6VFpKgVAdoAJ+sOSFLpoQznmZhxtHvK2yAi5AsD1Vrvl+cQGEXq01V35qVKrZVhwITdCkEEEH5XibrTzFJMmxPy2aUWTynxsEE3B7gwNDrtPpCaillxBZWkWcQohYsq97beUX60oorwW+WzL6hOupm3kLzWQv7NK9cieg+Qh/I1OnPBpqoSV7kXmWFWX5gja0P8Ue5V+bmZqXUjn5s32KSSoeY/lEImg1B+RVONy61soVkuhP5mHuSitMlUW+xa8S0uVo0s5U8OoEzS30hhb1zeXWdQPU20Jh5hPi/iTDL7bci600WxlKUIByg7kqOmsQeHpuqUaTn2X6W9NSE0gJel1JUErA2PkR0MR1WoE1KSoekc71Le8aFDRX+lY3uIrymnwmP6WvBudM4iUasSzbdVnWZNaSbNy5te+5WR09NYurWJavw2lBVMI4gnqrLsgL/Z7Sm3GnWzvlBuuydyTHk6l0mpjMWaU884RcKU2bAfxidalcYSUr7601MyjYSUhSDl8PUW6Dy2iPcPqTJTa7Hqyme0li7iA9LCYwaqssNg87LOtsPKSRYpvcaRqVOpchjFjLVZWpU6RWAtMrUnGH/DawQlaNbA9b3j59MYoqCZlDU44uw0s0rlEnzItpGh0LFU9ISTb9ErT/vDabvU1+YzggH/ACze9vLeJHXF9hnX4kbjxJ4J05sTM1hZTnMYN3ZJSSU27pV0+cYm6yuXdW24kpWg5VJO4MSLXFzFVQqLb1PrfuKl2vLrTdNx93Xe+2usWGrU6ZxjKTtZbZSZ9lsOTLMuL67G4HziCUHAb/FdilEaQktwJ6wV18JJG0R8zNAdYYILvTISN4jn5+1xeGc1O6nWIqYnCTvABIu1A7Xhk7Ped4jnJkqvrCWdS7wAPTNnXWCGZ13tDZKVGB5Z+cAEjIVZUm6L6tndMWIlqoS1wc7ah9IpwbJh/TJ1yQcG5bJ8Se3nEkZa4ZyszE9z7WriS/5/+ik5LLk3LHVB+FUJc023ixutNT0uAfEhQuLRXJiVXKOqQrS2x7iCUdcodh5fvron95BkuHSFEuH6Q3B6kQdJBvEZ0y8TEnbS2kRkxKkHaLnMyFxtEFOtJQvL1G4hUtvRBfdGiDnIi5dnlI1tc7mEZqYBJQk6DrDqYSpLZy7mIp0KQNtIkk9LpRysOmV03kW/kAtwCGzru+sA47rDN57TziI7gV965IENzrBrFR2hREspR2gAQtfaFEMlW4h41Ja7aw8aktbAQAMmpaw2h0zKKWbARJS9MLhGkTUnSNRp6wARElSCSLpuYlavU6fgqUs80JyrqUAmVJshoWuFKP8ACJgOtUEJdWlBfWhZZDhsm4HxH0jIsS1UVObDpWpxZJU5mNxfyixXXv5PsQybb0hpW63UK/OrcfeK7dEmyUj0iVwThipYhnAJVBU2g3ddUPs0j+JiLpNFmMQ1Rim08lXOOilC3qflHrrAuC2KLQpansNoRlQA6oC2dXUxVzMyNEeO7OrgYTyZc9kZ7SsDIMy000c7oSAp1pkJsPlGm4a4fM0dkoZkgtDmq8wuFHvaNHwXw7ZTLZXDuSfCPpcxo9IwaiSaGRQKT0tGJyvU5TfSmbvF9MhBb6TL6fhCQmZdKHJBs6XKQjSI6s8G6fOlLrUujOAFJQhsJBPYiPQUjQZZDakqQEOW1hGoUJmXCVg6k72jmQzrIv4s6M8GEl8kjIJHhwlqkNciXQ2kDNkWnxAwwqGAFTAAepwIGnwafMRvFPlEzC0BSMyL9dInGJFl7Tkot3JhVk2N72PWJDWjxBjDgLKOsvvKkm0czXOlNxfoPKPOGP8AhvPYPmFzbKFpaQRZSBYoPqI+qeJ8Jyb6V8tkJQseJJ2vGJ8ROGUnV5F5kyqHELSQUjr/ALx28X1SytpT5Rw830mu2PxWmeIcK4oZxHMNSs/kl5vIEKebTYvWNwvyWOp6gRYGMXVXA+JhOSE/4DZibbAIQ4gnQqHmNYqHE3A8zw3xP9ipQYUvOwu1spHQxKYgebr8pTKogKYmJuXyuKGiXVpNjcd43FVkboJrlMwFtcqZuElyi0Y0YbYmRPSovLTJzXGwUdfz3ilzM1mvrFsC267hpjK6Gk5MhbA+FxGgv3uOsUxTCs1iDcb3iu4uL0yPtwM3nFKJtDfkqUdQTEs3JFd4XRTrjaEFIQSZvtCqZHyidFN8oUTIADUCACDEnbpB/dbjaJky6U9RBVNJB3EAER7rbpAe726RLFtPlBFNJMACVNmTLL5aieWdr9IkJ6TTNskW8QF0mGCmRaH8g+Vp5atxse8Swe/izh51Eq5LJq7rv/f+5AKZLaylQsRpaAy29YmqnJ5hzU/EPi84iiiGNaejp496yK1NG01FSJaTU4q19gPOKappcy/YaqUYmK9Pe8v8of4aO3UxIYbpOaXXMODVeib9okXxjs5FzeZkKqP3V/jK3MU/ILW2iKmJGwOn5RoE5SgsnSIeapRsdIhO+korSKI/I76WhoaaVH4YurlHN/h0gn7GN9oBSpN0zXaHTdN/di0oo2vww6ao9jqNIAKwxSiTtEnLUe5+GLGxSALaRJMUsDcQAQUrR7W8MTMtSwkXtEm3KpbA0g6tBoLQAYzxBqa/78zDMwAqXlZYpabGqQbaE+cZyht2ZmC2QpbzitgLxoWLHmpKvVdMynnzLz1glPRsAG8V7DUm9OYhyC7BdN7AXNu30iy3qKZHWt6NV4K4McVVJaafk1MrTcJUdTbue3pHpWnygQpOl7eUVXh7hdFFo7LyklLzqQSL6ARepUhKRtfvGDz8n3rW/B6N6fjexUl5LtQ3uRLoASConYmLlIVZlLSELATY6npaMzpTynlmyVKGwtF4pmG5iZbCihS0gAqTbvGZtST5NNS21wWNuclX5oLF1p7wrUUsPJaTnvroO8MpWlPMq5YZCWwLBV9ImZekGYeZK0DwjfaKyaTLaTI+Uu1mypuelzBmpx9taSPh6oO0SD8iZdZbylIHQHeDU/Dzs8hbiEquNQkbnzi1CWyGaaGM9VFCWBygkaWvqYptbCJhpRKMqib2A2i/zuFJnlFIBSvzEUufkHJR5TbpsB0MXEUpt+Tyd7VuEZOewq/UEKSJmUUFnyO36R5jpU0t7CLASVKclZu6U20KVCxH1Me6OOXDV3iBh+ZZkl55pKQhpkryoJJsVK72GtoyqmeyE/R6YhxmoCdcZQXHWkjR1dth5ecbH0zMrqrUbJGJ9Uw7LruuuPGjDZSc/Zi6alxTbKmVK5jCjZSwTcH5RIT7aahM++JSEpf8WnU9T84gcVyr8pPTjcxL3SpfKVb4m8v/AMRMM1BtGGWLLK1JdsFKFjaNNalKPUjI/degQ021vaCLnGm77RDTVUOuukRb9SKusVCQsTtUA2MNF1bQ+KK8qdUu+phLnqJgAnV1XX4oSNUv1N4hySesATABL/tM7Em0GFSvuYhwbiDJJgAmE1C+hJg7c+UrCkmxBiGBMGCz3gEaTWmXeXfROMBaTcK3HaIadbEs+UW03EI0Cf5T3JV8K9vIxK1aUMxLKKRdxGqfOJ3847M5W3g5Lg/ustclLKnpptoDc6mL/LtpZbShOgSLACK3hWTslcwob+FJ/WLMgaQyb29F/wBOp6K+t95foHKQsawi5JIcGsLpgYjOqR66YknoYJ+yk9okusATAAwFNSIVTJIG8OCfKAJMABQ0lHSOvvHHSEyu0ABlG0IrXfSOUqElKgAomOZBtjEErOoXy1TDBQpbvwJX5RKcMMGsYixC24lsKQ2AsulebMAdflCuM6S3VqK7ncWhcuFOt5OqrbfOHvsz1BUzMVMEALbaFwnZOu0Q5U3HGk49yzhRUsiMZdtm8TL7UhLFTjqWWUJ1Uo2CQIyiscYnUVxQlVkUxo5QsJ0We94c8TpKr40qkpQqSS2wkcyYWV5c3TL6dYv3CP2fkz7rTNelmyynwj7yV9riMdXGmC67X+RtZzvtl0Urj6kVhfjqaLNS5XTxUZRwEc5Llgg3+9/KPQ3D3jtTa8hDapdDKEkJW6j4AOkSTfs14BlqW5Le48lboF1NKsAbdBFWb9muhUV20hWp1vxXAWb5fL0iG54U1rTTLNSz62uU0b+ims1eWYXJuJcYc8QW0bi/WJVnDplyElN1kfF0isYApS6CyzLNzPPuQVm+ij3tF7qFRTJy5eUtNyQACbX9I4kq62/id2u61L59xg7hhKVcwtoJ31iu4nxzIYEkVuOoSXgkrKc1rCL4lalMhxKiUEXF4yPG3DSXxNPPuzc2sIXfP1Ov9aRLTCuEtyIrrLZR1DuY1jX2n6mha3qYhs9Ey5Tdak97dDGfVXjTXK+sNvFtiZKcykJ8KgPTpHoOh8KcGUacW+iWcnHj4brscv8Ap7ROv8LMHPMl/wDYTbK7f4rjd/mY7sMjGjwoHDnj5U+XPR5jwvjt+SqCnag7zpRWjgv4mj3PlGz4afkam7LPU55D7D40UlVxfrEZi7hzKPszbDNLln2nE2Q4wrIfQxDcOcNnCjT3KDrCEm3IXsg73v19YfKVNr3HhkerqY6nyjy/7TWDZTDXECopZb5Tal85ZT1KhGI1irlMjKSIABZBKiPvX2j0n7ZEyP8ApEaOhC5dtas2gIy3/WPJ83MKm5lx5W6zcDsO0bCibljwTMHkJPIloK48Vk6wkTcxxjoeMAgQbwEBAAcGxg977awle8ClVvSAA+3WDQW94EHSAAwVrBgbwnApVrAAqhZSoKTooG8XKnzYnZRLm6rWUPOKVeJrDc4G5hTKvhWLjyMSQemcr1Gj3autd4m8SEt7rKttdUjWHY2gog6dojOpFKKSQa4gL+cBcQGYQChrwBN4KVwXOYADmw3hNTnaAUq++sEJv5QAcpV4IT3gVG0EJgABRhJSoMtXaElKgAI54kkHYixgeAtLTRMUYjlU3Vm8Q10sdYTUekTvC6SP99Z18eFBlU381Ztfyinmf9vP8CxjbWRDX1NywZh9huccqT6Aty1kAjaHtS4rNUGcRIyqC7POOhplhlsuLcWdkoQNT67CE0T7klJIaaHxDU9opFNwLOMY9TiuVm5iTqjWjDzac3K7lIOxMYKtRnJys7HpjUoQUa+5JcRuNfEeizlYk00NaDRZiWlppMxUGgpKnkhSLJtcix1PSJugYvxfUMIM4ldlX2JYTbsg4Uuh9rmoVlVbL0/e2hTHvCWn8SeZX8V1iYn60ptKVvp+xWtKRYAgWBNupikT+F5KVp8vTFTFTfpcvozJJfKEC+58JFyfOOnOeLKCjGOmc+urLjNynPaN0wbxJmUzaWXlDmkaFJ6xbZnGa6i0piYJWFm2e+3pGF4Nw+MPhpYaVLtk3ZYKiopB7kxqNJlmrNZ1EvKPwnaM3dpWfA0dW3H5GhUnGb7Uu0yw+FMoHLyq1yxS8Z8T3ZIvMJWgLBPgvqfM+QiaflRKqyhrKtKQoqHWMW4k4ZFennHXuZyU3UrlGyh5+kTU669TG3p9HwGGN8T4roVGp9QXIKfRUxMrljPTqJNoBlGdQVm1Bt8I+90juDOOuIvEdTFNpUjKsuP0n9sNoRNBZU1zCjIpR0bVdJNlbiKrUeHyMUUkUqfqU7O0srDqWXXM+VXcE6iNKwRgej4Kwo5IUSpVKUU6jlu6gLWi98lxra+saVSx4166eTNunJlZvq4GvD/i2vEFZnaVNpMtUJZwtzEu94XEKB1BB39RGiu8t99TiAPGNfOMuo3C5mUqzs/Jpd94X8Tq7qWfUxrGH8NzbUikOErUBuqOXZ0qanWtHSjGUq3Czk8ae26FSmMEui+V1htpBPknUR5YMewPbnwzV6xjTBslTKdNVCZmZVwJYlGi4pawuw0HW0eTq5QajhqpvU2rSExTJ9k2clppstuI7XSdY3GLJSpg/wCB5pkQcLpp/UYQEDARbK4EBAwEAAGOvHGAMABwrL5iDg3hEHpBgbQALA3gNoKCDAg/WAA4OkKy75l30Op+JBvCKdY7b0gEaTWmenAbwbNDcOjoYPngFFM0BmhPmeUdzPKABTNBSqCZzfaClZgAOT5wQq+cFJgilgDeAA5VBFKhNTwHWEVzAEACi1witwDrDdya84auzXnABPUClHEFRRKh7khRCc+UnU7bRoOHsFvYKrLvvMwH1OpAQU7AXit8FKgzL4ldW8Ao5mQgn7pKt41vGpl5zGSTLEhBZClItYA3tpGT9SybVe6E/jo1Pp2LU6FfJfLZN0GSVNrQpWqegi3y9KWlI5VxfsNBDHB0iAWSRbzjUsP0FdSSrOA2wDrpYmMlZOSfBu6q+pbZnruFZmeWQt4qQRobbQtK8PJZj7RxBfO1ljYxrH912WQQEnT4dYTTItsXSsJAA/xCdor9dk3rZc9uEedGNz8iJSfQ0UX5Q08u0XHC+H3nW23HG7lZuOpiPk6NOV7Fky8hvLT212BUPjt/CN2w7hAOSSXWEJ8IsVA7QdMm+lcsZ1QrXXN6RSsSUpaaZLzCEXdbTldNtSPOM5mpNqYfJy+Ix6Dr1EDEkM2oIIUDGOTtIeptdbD7CjJuKsl1I+E9jE003LT4YRlGUepdijVDAKyoTMjZIJuprpAyck4yUpykG9jf9I1mXlWgoobAyg2uIMaE0pQKWE5b3UbDWJvckuNiOiL5RHUGQbZYSSymxTqIln+U1LqKVpbSNxB3JdEs0spSUpSNu0QdWmU+5FSNfMRKrCvOrSIavVRVOcM6yhCZllQDb2UFaATa6VbjfpHgn2xkrncQ0mpvuGZnXVzLT8yvVS8rlkgnrYbXj2zVZlU3LqQFBSlOJSn1vHhz2nEzOeZbmUFCpSpqbRfYhVzf8o7np85fvNa3xpmP9Qri8ax65TRgBgIGAjaGLAgIGAgAAwBgTAGAAI4G0dAQAGBsbiFEqvCINjAg+cACwVBgb+sJJVf1g4MAG/on/OFhPRW0zfnCiZuw3gAsYnuxgwnhbeK6Jz96De+HvABYPfh3gqp7ziB98OniMFM55wATap3peElzt9zEOZv96EzN+ZgAllzgPXWGzk2T1iOVNHpeEi+T1gAfOTW+sNlzN7i94bKc7m8EKydoALdw+nstaXKZsi5pNm3OqVp1T9THpDH1Pk6DiDCbnvBM9UJD3dxu+hKBnKo8jyU07ITsvNtkhxhxLiT5gxrHGbFUzT6pgHETs0lcvMTJS2yT4kIUgBR+t4zXqOM55EJrymv5I0np2UoY865eGmv58npvCc2lbTSioEJTmGm0bnhR9LtKaeUnwr2PQmPN2Eqm0/KocbXnSUhQ8xGm0/GipRqVluaUyyAco6AnWMXNdM2meh1TTgjXlLCk7WHSKfiifEsy+20AVFJBsNNYqr/El1JU2ysqy/E4va0Zzi7ikiXQ4HJ5KlElXLSbqV6Qqi391ciu6MPvM2VOJH1YS90woKYquoZP2dRdKE5x0FtyYnOCeL8XT1EDGOKTKUarrWoITT3lLaWkHQqzbE9hHjWb4wytMaenzJLd93IVmA+0HaPRXBnjfN4rlZQz1IcaYWLpWQCEnuq+ov5RZjROMeYr8SlLIqtlrbLzxyxpj3DtND2CcKMYkmGinOiceU2kjrly7kecDQsZTlV4fifxtSZPD1WU1m91l3s6SegF9bxF8U+OjGGmHZZMspqwyl0HUHoQIwSX4p0ypzBnZ9HPfUSrMtzOEp7pHTziaVbcelLf8fIyFsIy3Jtfob5h5a5hRdcshJ2F+kXmQYSlsEpBSYx3CeOqPVGErbnW2wdAFm14uacULkWhy3A9LnXMNbRSlB75OpG2Mo6TLJXwhunPpICMwtmAjM5wrRLOt39AIsE3ihFRlHUqVYHr/KKVPVJLaVqcXlSkG5MPim2QzmkjM8e4xOF6nhtKD4nqoFLSD4smU/xjzl7ceIZac4gSNNlEBopl0zUykdVrF0E/KNXla4qf9pfCUtMSjU4wxzFhp8Zm03J8duukef8A2y25lr2h8SCaGUluXLaQLAIyeEDytGuwaUrot+Eee597dc4rzL+hikBAmAjSmbAgIG8AYAAMAYEwEAAQEDAQABfWOBjo6AAQYOlV9DvCW0CDeADVg4e8HDphPlxwR0gAWDpAjg6YS5ZgQg94AFA6T1ji6YIGzfygwbgA4uQGcmDhryg4aJgAS1jggk7w4TLkwqmVJvpeABoG/nCgaJ7CHqZa0KBlKN9IAGQYJB8407jThSQnfZ7w9iNmcQp+nzTaB9pqAogEEdLRnTkw20NwY6m1Jl6pysrM8tcm66ErbfGZsX0zFPlFW+l2uEk9dL3+JYqvVMZ7jva0bpw+xcuUpdPacVZoNjMsm+neNZkaoKkwhSFHKRoeto80YKqKJlmYlgUgsLWlpPVSQogG3QW2jYeH045MOtpWHE/dBXsYxeXjqMm/Ju8HKc64/RoNxKlcRVxcrRKCtwPPqu6G9FZe9+3S0WThv7Nz8py6ni2dQ2q4U1LuKzKSBsLHY23jWcIU9iTeL/JT7wWikuHe17xnvE2j4qdxAmpU6YXO01RHNlR/ioV+JK+3lFSFu4e32Lzo3P3Jcl6kODeFjMOzLckJ0OqzJLgypSYn3MF0tUu2mTkHpN1glIcll5Qk/KKnw2oU7VpBxM3VJ7mZblhbhACvSL0zw4nRJkCrTaVHcoeskfKFcFrg7NNUHHbWiMkeFdPmFuO1OXmao494VJnHSoWPlEdUfZ1wkt3mIp7tObIOdEvqk9tOkWen4KrskoIbr00/LuKK/tXcy0eQh5UMG1KRprjztYqLh3OZ+yR8ofCG+3AtlFeudMyutez9LOU4poFRQVoV4GndFW6fnFSwRT8bYLxUqhV1gvU94HlvZs1x0IidepmLcUYgErJzLslT2l2fqDlypQB2R5xos9TlqYYC5lx8sqGQu620teHyl0Lob2ceVHzU4cNFTmJr3FL2dRsnT84otfxOH21S6yUEk2WdLRbMaPt0ymTbyzm19D5xjNRqCZinzE2JkCXbV4irUZbQtFalyRZNjj8SmUviTRsAcb017Eb626UiULLa2E5lF0m+o7WjGfaX4uSfGbiY9W6fLKYkm2US7S3E5VuhItmUP0iB4r1hNUraVJN9VG9+l9PyijGNlj40YNW+daPPr8mdidf+3bYEAYGAi+UjoAx0BAB0AYEwBgACAMDAQAB1gIGAMAAR17GBgpgA2f3aO92iXMuO8B7snuIAIn3aDCWPaJQMpB3EdlbG6hABGiV1taDCU6Q+LjSDvCa51pOxvAAkmV12hRMtaEXKuhN7EC0M3q4nXW0AEpykpGpgq322uoiuzFc/e0iNfrtx8X5wAWl6qoRtpEZM1ka6xWJitFWx+kR7lQcWdNIALDNVnfWIp6slKwoKNwb3HSItbilnU3gkAGocJZtEtXp4zL5UE5VcxS9LHt8+kejMNVNMm+w42QbquMx0AjxcXL0wvtPhibkzmy3sXknTfuN7Rt3DLiezUcMsszNhMsDKLnVZvHBz8Zt+4jv+mZajH2pcNHuzClWTUkc9sgpKMtwdDFqpkqEvIcABSo2Ite57xhHCHHUsKW40+pDagdR1Hr/KNnoVfaWEnNdGhB6WjEXVyhNo3+PbGyCezRKdTZYWdSwhLo2cAsYYYorlQojKvdqcqdATmuhOnp/tDuRqzPuySh0G/SFXJ9tSxndTkG/lCVuUS45bXD0QGDsXVmqTT6HqEJRttoLS4eqj92NGl0iflkmZazKtfIoaRXpF5lOUtKSttfiCgdImUTnJbN1ADpErsl2IHF929kdXKc2tsJCUtovsBaKpW5dDcmtRIGXa3SLHWqs0GjcgnoBGQ8VsfS9Bo6uYhY5ibpKdbGErhKckkJZZGuDciq40nWp+YVLFIU03bMoa3vHnfiriGRo+HKjLy6wyEkpJGlzewFo0FnFZny48XkqzpK0gHsOseT8fYuNTxLV3FgKlpI5y2VeFaybC3cje0aXCx256fgyHqWWoV9S7vgzyvzbc1NI5drtpsojqTqYjIM4tTji1q+JRKifMwUxrFwYtcAQEDAGFFAgDAwBgA4wBjoAwAdAQMAYAA6wEDAQABAQMBABqScVpUNFQBxSPxRSrx1z3gAuisTgj44QViYfi/OKjcx14ALM5iMHZX5w1cxAo3srWIOAgAlHK0tW14bOVF1fW0NIAnSABVcy4vdUJFRO5joCADoCBgDAAEcTHXgCYAAKQoai8GYeqOHHGKnJ/YsHxIJ1TfY/OBbbLrqEJ+JRAuekej+FXC2k8UOGAoqkFx7mqCJhHxIdB6fpFTKvjjVqc1xvRaxqZZNntw762Ubg7xJdaxDJSrsyA0+5neVm36k6+cez6NxfoDks2kzjS31rDaWm9SD0uR9Y+f+OuHr/D/EipV991BSothbKCMtjYkmJ/AmJmJbEUopp9QkWUFDbydVuuba9j1jk5WFXlr3YPg62JnW4cnVNeT6bYTxBIzTS1pfSso1Jv4Ykapiel0BjNOTCAVgB5SVapj5607jnP4bem6YzOurYS8Rzybh23QHpCdT9oVyr0t4uvvO85KyVLIACvwxyV6ZYmdv8A1ivR9DaPjGRqTLRkJpKki4TnNrkd4kJjiLTpRk8+ZR4CUqHZQ3EfO/AHHCZpUjIJU+4phpsqdUgFSgs7hXbpaGla421asVDltNLSzOOgoKVXDh7eRh/+lzcmg/1mCgme3cS8aqXJPTSHCFrZsq2YDMk/xjzpxc4wyuOpItyEz7u2lwsqWdAPWMDxNiWrCpPhT77iJiWztl06kgm4HnFYwJhutcUqvLUCWVyHXpjxqUFXZbtubdL7X6x0aPToUfaSfY5OR6pZkv24LuTs3jXEFUqTWHqEy7MVMKUlC5Y6AWtc9h6xJ444BVjDuC6dOWMxV3c0xOSiPEtYG6h3tHtfhh7O2HOGWGWmpaSDtSy3mKidXJhXc32HSwjHPaUrTtBxXhRhpz3dbjTikrB2sokj5jT5w/EzYX5SpqWo/X6jcz0+dGI7rXuX08I8QmA2jcuLXCJM1K/3lw8wEh5tL0zIN9Li5WgfqIw0/SNHKLg9MzMZKSAMcY4wEMHnd4AwMAYAAvAGBMAYAAMAYGAgA6AgYCAALwEDeAgAm46AvHXgA6Ojrx14AOvHXgI6ADiY6AjjAB0BAwF4AOgLxxIG+kOpSlTc+fsJda0/iIsPqYBG0uWNTBmWXJlwNtpzKP5RaZHAq1eKZWXCBcts9B5k6Q2UlDaixLNpQ2FWsg3J+cSxrbIXZ/4kJUWRS5YPFYzfCmx1K49IexFiNKJOq09xV3WJgPIT3SRr+ceaMZLS1UGZNs3DCBm/1HWNM9kuuil8V25Fa8iagyWtdiR4v4RzfVqlbizivH9Dr+lWe1kwk/P9T2nxL9nqR4s0WouSgSzVnVB5h0HRKsuUj6XjyXjP2WsWcLaI5Uw6mdmJJwuJEv4gpA2snfN5R9D8KTZkWm1JTdFr3G8FxlT2Z+TW+2yHMwusAWse8YTE9Svxkob3E3OX6bRk7m1pnydWagwhtVRlly7U65zS8U2CSdyL6AxKV+QpknJLm2rvSjQaUlpnYLV1N/SPoxL8LMOYooTrL1NldLqSlbQUArvELTfYvwnMsrlZdpqWQ/YuNrUpSgvqQDpbt2jQR9bpa+a0ZyXolu/g9o8K0uvD3lUuhpEu7NrK3QoZQ2ggaev9CIaZrQlmTIS7gCmnjkUoWKh+IenSPeFQ/s6qItgt0+qzcqHXEuOuPWUUC/iCetz5xo9K9j/B9Mw/+zWqbKuPgZTNuJzurT94XOxPltE0vWcZa6dvZFH0TJe+rSPnbR/2jxPqbVJp8jNTM+WQEKk0hVljYqVskHrH0H9nrgDIcPsLsP1OTYdxJOoSqemGxcAjUJB8ou1F4Q4b4ZyTEjhekM05ATkWtABcV3zK3OsaLRqWUSvLAASkbiOB6h6nLJXRDiP6mk9N9KhiP3LHuX6FanJZttotgaJO42HrHgv23JtEtxFwYy14lcp1RTtoVER9DKwwmWbWsCwA184+Yftc4hRiLj5JyzSgtEgwWyOxJvEnoW55cf4C+vNLEf8AHRa6LV5iXosgp5By8vKFHqOn5Rn3FPg6K22uu4ZliqZN1Tcii1lfvoHfuI0ORaV+yZJKrqSlkW02iTpzpkn23ELVcaixtaPU5VqcdM8u7PaPGczLPSjxZmGXJd8btPJKFj5HWEjH0bewhhLjHh5mVrdFlZmZAyqeQkNvZvxZk6mMdx17Ci+SuawnWLa6Sk+k6+SSnX6xTljzj25JFav9yPIsBF5xlwTxtgRSjVsPzSGR/nMp5qfXw3t84o17kgG5GhAO0VmmuGTJqXKOMAY4xxhBQDAdIGAgACAgesBAAEdHRxgAmdjY7x14eViVMrPLFvCrxAwyhWtPRHXNWwU15BjoC8deEJDusdAE230h5TqNPVd0Nycq7MLP4Rp9YBG0u4zvHEgb6fOL7SeEc/MuA1CYbk2rXIR4lj5Rc6fgPDVCdSr3dc+4NlvnQ/8ALtEirkyJ2xXC5MZkaTPVNxKJSUdfUdBlSbH5xbZHhRPqQldQmWpFJ/yx4lxpczVQhoIk2m2EDdLaclj5WiPVMqUFZ+pubHWJ40ryRucn/Aiadw/pEinxHMsbrcGa/wAtoVmZeXkgA2kqa6A6J08ocqfU4FXulFx4h/GIydedW54UiwAupW0SKKXYbrYSfqS0sLbYs2lxNihOlx1iBTJtyanXBZTbYKyQLaAXiYl5fmTGZYugjcbj0hjil9FOoM2oWupOQfOHN6FMnmJ0TlRcmXCpRW5f5X0iXw5W3MM4wpNWaVkMvMoXcHYXsfyvFfCg3lI3veH9SaCmmXBlBWLm0Uprqi0/Jbi+lprwfW7BFabqtKkn2hdDzSXU2NxlULiLwuVE3Iv2UEPJTcA7Kjyh7HHEJ7E/DuSZmXc8zTVmVWRqcg+D8o9ayBbfbCAolKk+Ikax5HlVOi6Vb8M9WxbVfTGa8opGGppUvVVtuAIsbgdAf5RoJDiCh5JAXfwkHUxTaow1Ra17wUoWyvRd9vWNEo8ozUJVp1lYJUAQDqn6xVlIsVrwStNqy51CUqbJXpcAxJsoUkgJSEi2thDeWpwY1BHpEmmSLzeZWqTsAbCET32JZNLuRM9LCbWlllKA4VfHbT6xJJZMs0ptCdQNzCAWiWmxdQskaI6CGNWrqg2eT8X4u0K5J8CpPx2KdxTxIxQKFUHnXMqWWy48u9siALmPkNUcTOY44nVOsXK0zU0otE7hsaJ/KPZHt58Y1Ycwx/dGnv8AMqlX/wCsqSdW2+3qf0jxbhOW90m2iGi0tSkNp0vcneN/+z2L0Qd8vPYwv7Q5XXONEfHf8T1DTRnpkmSokckBKYlZSSAcT4UkLFsp/WCUmTabpcoFEqcSmxBOlvOJZhLXMBSkEDxHKbWjeR7GJLBgN1qiVRDUwkqamE5VW0KT0sekaJzJuXeU8xOuoRceBYzBI6AxlzTbv2Ey1ZJYUHQncE9j3jTKZU20y4S4Q4lYvvrbp9IlT0ISpnQthSJmXbcCxZbaDcEeYPeM0xl7NeAuIbL7q6UzT5pY8L8gOUps98o8KouXvTb7riW1JyL0JVoUjsIeydQQyoIOVR+ABSrAjpDWlLiSG6XdHizH/sVYow+29M4bmm8RyyAVcnRExb02jz/VqNP0GaVLVKTfkH0mxbmEFBv894+rD9Vl0pTdCmSSdGFXAP8AKKzi7D+G8b0xyWrdMl6iFCxU+2OYkdwvcRTnjJ/dJFZOPfk+YBgI9g409jGg1OXXMYUrDlNmlE5ZSdGdk+WfcRgeNvZ9xzgNhcxUKOt+TRe81J/aI/n+UVJVTj3RNG2LM5gIFQKVFJulQ3SdCPlAbRESgQBgYPLsqmX22k/Es2EAjaS2y+1+U94lOYPib1tFWB0i+eFxHdJEU2qSZk5tSbeAm6YmsXkz/pV+06ZeOw1i2Yf4a1euI5ziBT5T/izGhV/pEBgCRlvenqpOIDjMmnMhtQ0K+l4v7eJ3agCVu6k5vQQsK+pbZ2Zze9RAoXDKiUkJenCqfdSdeZon6RaW35dscmVaal2k7csACKlNVa2qlZiR4bmH1KfS+yCL5z3EWFFR7EGt8vkl3Hi6lRQAgbd9esMnms4uXQSdz18hD1JBbNiDc3Ou8AWzYeLKAbDTNrDhxEuy6kEKBzAjYHaGq5bLZRyKsCSAdD5ROKk0uq+0GYEXt+ukN5iQQkKTkIPXL1tBsXZDLBcSQUAXOwVoD0MELAPitcDUDcD0EO3WUtENJTYfh/SEHVZHGUN3KlrKt+g3hNjuxzEoQhLfiv1I6xnXEitJm3VU1pScjawlSh1UNfpaLziqttYZobs2olMypOVpH758vLeMUpqzUJ6zylXUFKUq+pUYZKXgWC3yNZlgtpuNU9COsKSqVrUEA5xlvbtB5xpySaUy54gT4TfaHFLDLhCgQl3bfaIfJPtG5+xfjg4dx/M0R53ly1RbzIB/4qdvyvH0dwrVA4HArxApA16ehj5C4Hn3aHjSUnGLpfZcCkKB+sfSDhhjtFYp8o6p8EuIFwox516/R03+4vKN56HfunofhmtYlpS52RUEAqSB90XMEwPiZVEX7rMqVyxsojp2idpKhMyCtkuAaE9REZMU1memkoNkOdbdYyilrhmnceepGit4hlHGULS8lV/wqveGU/jtiWs0zmcesQAkRW5bCQZCUpJSD0P62hyKS1TEKdXoofeJ2g69EnTtcokqc6/NvOTL67Zh4WUnaKHxl4nSnDbDE1PzK0+8BBDLAV4lq6ROYj4gSGEaQ6864hakoKt+sfOz2rOLkxiV5Od0pmZgENNA25bXVVvPaL+DjSzL4wKWZlRxKZSMYx9jee4k4/navOOZnFOHKpWoBHT+EWbBdJM9iiiyRWS5mL6yRe4ttGfUCWcS8y201mWVXUo62A1uf0jXeCLIq2PJ6bKbrlm+Wi/wi+sexY9caq1XHsjyW+yV03OXdm+okUsNITnACAE6KvYw5bZNvis2noBf+hDmYkGVhKmrWAtcnruYQZki7MMgOiwBCtNI6K7FUstIki8xdVkXBupSdFGF6dM3lA2VErZzNFRFhcQ4pJU0yltTliBqq97ekIzMs3I1CYSluyVpSok/i6w8QdreU0i5KVqCbgkdfIwkJ3OCCkHJsCm/5wyU+FIUspULGxKzfU76d4aLnVoutRuAre309IQCZTNXWQolSrFQymOYcuvxhK0kZrneIcz6VkkuXXYC/X5mHaKhlzhKrm2pJtcWhdgSrCjKZrK8a03Vl6Dz87QCZ0voKw5YKXfIo6qFtiOsRK6itTSRcBKEaG+m+0ImZVzbJVYlOp284Nid+5X8c8DsIcQmSqapSZGdXtNySeUoG26gPijzpj32S8R4baXM0SYbr0sn/JSMkx/7dvzj1oxV7BF1i2xVm6bwb3jOsnnZUi2p1FognTCYRbj91nzdqVMm6NNKl5+Vdk30mxbeSUkRK4Sp/PmlTKh4W9E+Zj6B4rwbhzG9JcbrlNlZtltJUl5wDOgAalKukeNq7S6XQ6rOS9IQtuQ5qi2lxWYhN+/WKjpcHvZUzslxq6F3ZDYen/eJXlK/xG+vcQpXJATsqVJH2iNRaK1Tp1UjNIcBOW4Ch3EXRtaXUBSdUqF4bF9UdM5eZXLEyFdDs+f7jmjyPuvDyrPISAtKEBRPcqhnhuacmBmKgLJACVa3icYmG0YPq8qCC68UBKVbWvrDXC9LU1LlOhtbxefaJ48I7VNitgpryPxKreU2kJTceeu8WCRp5Q4k/h0y32hSnyIKkp8LaU9T29Yl0SQzEbk2uq28KSnMNJUqwSD8rD0h17spxu3gSEjUKF4PKygQSdjsRexh8hkKSCDoLQmwIpxlxy5KEpN9cp/rSGU2ktEEpzBXl06XiwusqSNLqI00F/WImvtOpkluNGxSm4C+h7+kIKVapOtSYCnHWkg+EFRsVencwvRacudbVNlATmH2d97dLxMPcNKVjnDEu5MzDjM4lvMJhCtc3p28oZ1qTqNGw8/TpxspJaLQqEinMkDoeUNR63hNi6MLx9V5rFmJHWJRCn5eVJabyDRRG6jEdRaS8xMWUlsvA2tzNR8o2VXDGSeo8u1JTaH5fKC46wbkq636j0hWmYEptKH2LKgSctzqTDNc7H9XGkY7WsPTa2uYWlJIPbT5mKyy6ZZ86XI0j0/+xmZc8txoHXYJug+sZBxNwY1IVQTbTwaTNfC2U6BV9rw2S8j4S8MhcDTMu7i2VRNnIzMfZFY+6ehj2Nw/S7SGUAZrJFkqHfsRHhhxp+SeCFoUy82bi4tr0Ij2/wAEsToxZgOn1AKSuYQksPp3VnTpc+sY716mTjG1duzNV6Naup1v8UemcF4xddaaZfBShQAzp/rSLmt2XK0qBSUEZgb3MY5hOfWypDrDiEJJ8bZ+G3byjSGKswmYlLIbBWkghXX5Rg5w0zbwnxyXD+9ktT2ApxYJA/F/CKXivGsxUrNyhzIJAWbaARIKw/LzSlFTZdSRYISYlmsFyVPYymXQFqHh11BiDWif5NHm3izUUSNMnpqbmSZeVbLrhzdAL28jHgXEFfmMaYieqU0QlL58KEj4EDZI/WPWHt21hjD9OlcOyQSzPVRfvU2lB15SfhJ9TcR5Ap5fQgKWkgq0SANu0el/s/i9FPvSXMu34HnnrmS5W+zF8L9Sy0aWEu6HMhSlKSL/AIh1Map7PUhYTtUIyNTLpBHQW0B+cZe60uToMw6ogWbsknqVafrHo7g3hsUXB0my4nRxkKVpfUjrGwS50ZXwaG0AsqzNBI2y99OnlC0pLFZ0GXTa247mGCXFyyUBZzIHhSpWuUbWPYRM09nMvdOUEaWv0ixEaT9Ok0pSglYNreK0IYiu2qXdRYalJyp2BjpeqNe7FoXFtDlTpbuBENijE9PplKfln5hK5py5blmhmecUdglA1Jh+wFA4rYEJJ7qzEfyiMccUVrSpZzgkgqVc/KINdQrNMoctO1dtpt0ICnpQqu62k7X7EdREnKPtvMJVrlWkKCV+Ea+fWGbAc2zkp5mYgglI1J+XWOGcMOJSvXN01I+fT0hJ6aSAcl9Tokp/q8Fze85wqxX8QSrQpt2HWAB4nMEkcwfDYqHX5wKnkpU3dIWTdNlDW3lCCloUEZ21KeUNM2gHnaG0w+eSjMUkhdhm1+og2IKrfKAAlJv1JF4ciaKibapUkZbbiEikOrKVJzrt4bm2npDGqVNFFk3Jx51pDTafHbqexhdiNqK2yu8W8fqo+Hv2Yycr8wDzFJFjl7fOPLOJqqWpVab/AGz2g11t3i3Y1xIut1aZnHlkIuVa7AdAIyuoziqhOLeOgOiR2EUrZ7OVRB5mR7j+6hWJ/DdSsTLOHT7kV6DJWUKCkmygbiK0X0vZ28iiORW4SNCV421Ivod4t+E5dt5oJT4gBdSex7mM/o9TTPsbgOJFlCLJQqqulzqXE6p2UnuItp7W0ZTHtnh2uuzsaexKJZuMucnW6u0KhkqWCSQjb1g8hMy9RlUTDSypKhrb4vQw6ZaRdRQnTcg6wuzSppraAZlEqTpe+xPW3X84VQxZCiE6ncHpbrC7bGVP4fPvfUQqlgWTc63sNevcwDhuGcybJWAOnXSI+qyJXJuDQrAOUHcxNcpOUiwKbaFO9oRclOc2s5iq9xok2F+3pCARmH3VSdAIbZC3kEhIPXtaHMtnmW+Y4sBSv8s7K7g+UMMLFUwudlkK5aUOZyom2nYRNvSjamGW2s3NvbN0vCdhSsTuG5N2dQ9LOOSUyFf4kocu2+mxEP25F1cqZlaUF6+XKN/66xNmUDAGY5EpPxaQjLNo5bwAdKis200tbaAUrE2z9ohazmB0OdXXyEUfitLraw+J9DSXTJvodGdOiiFA6j8o02dp93ELslCb9TdQPpENxGw/+1cET4SkqSGS5nUO0NfKFXDMEcxbS8YVeaaqNPYpEhMEONiQBCZd21irW5IJ1IjRvZwqr2DuIE3hybeUlmfRzJZQ0Q8sfCfQi8ee2yQsdb9O8XPD1aCKnTJsTCm5ynupU2pZNykH4L+m0UMmpZNEqn5Ohj2/u90bF4PodQHFOzPKJCUqSVW6RcZGtstNthakZmzc3Otox2k8Q5Obo7VYk30cgs6p+8lRGxHlFUovHOSq+I00ptwOOBVnF9AO0eZfu83tNdu56H78Fpp9z2PhessVF7mpXlTewUnWHuPMX0/DdCmqzU5v3anU9pTrzxHwBI19T5RWOHqGn6e262oBebUXt4fKPMft+8bJWckZHh3Qp5t6YW8H6wlrUIy6ttkjre9xEeHhvLyFUu3n8CfKy1i0Ox/l+J5h418RZzi5xHncTuMuhqYOVhom4aZB8Kfnv84jKPIOz8yk8sgJ0snaGc6f2LJtPT74DikkNybeiz2Kvwj1ix4Jx1Qm2ESzy1U59YsVPpztk+RGo+ceu0xhTFVx4SPKrpzuk7JctitblC/NUWkoAUqamkhQtqQLHWPW1GpokKS0zlyqQkJsdemkeb8NUX9vcVaEpAS7LyqFPFbawtCr6CxEepkpzS+X4fCDlVoPSLUfLIH2RGPNl66SNR8Qt+veGKZtyjgrcSt1ltOZKWgVLHYAdYnPd8hKr3PYd/SG3u+axVuNSq9tT/KHiFXYquIZ9Lz7iG6BKK0bQFc2YKO+YaJ9CIkKRIy+HUrfk2QH1qJemnfG44T1KjsfS0O5qVLTJRe69QCToTCDrhlmyMuYg/eOh84NikLX559imulYC1zjyWCV6khR1izy7LTUiElYa5SQAi+YAW38ogsTstzs3h2TbFsy1zLgO4y2y6ecWAtZG7+FAUCCLgpvDhonlKkKbIQgaKGudK/S2oEGQ7ynOXlS2lWtlkKH03hWWTlaJU20kK8N73Sbem0C42GXEBKkgkbui6frCAIJQMxvnzAaAAlFu9txCIacaWtKAoBQ3tdO3bcQdQU2/kzltSyQUqV4Feh7Qu01y3NfA5seYfCryvCAA0lsMZSUpXbVB1T8j0jDuKuM01KYVT5VeZps+JSdir+MXHinj5uhSj1Kp55c6+LLAH+CPLzMYLMvZQtSjcm5JiOTOHnZO37Nf5lWxNUVFfuqFG41Xbr5RXwnpD2dWJucccSLAn6wRLQHTWKMntmgxqlTVGKQEdAR0NLQ4kpxclMJdQdRuO8XWRnUTbKXUG4O47RQoeUypuU57MNWz8SYkhLpOTn4f7xHqh95f8muYXxMukO5FXUws6p7HvGqSUy3MyaX0LSptQBBT1jApOcRMtJcbVdJ/KLZhbFr1DcCFjnSyj4kHp5iLPc4mJluh+1b2/Q15AKVDKq4Gv1hwlkeBJGh0JPUQypU6xUmGHGXEqaWRfL6bGH7Vy/tbQi4109IDRppraAWhBJyIyp00BhvMMrcRnTm16C4sIcraUSQEKAJ3hdlhSlFKcwTtlBvfz1gFKbhlWWvTLRSTmRonvaLo42OSjRKTvdXT6dYqFhT8SNglDZWrllYNyB3EXSXTdsDLvupZ1+kN1sUZPBKlZkJCgEnxK2v6Q3VL5swUpSlEgEJBsRaJTIA2lWTmkC1lGyTb0hpMuGxTmVc6EN9BAKMnGFqUoBLaLG4UTre1oUr8ileEqkhPiWuUcGZRtfwnYQdLYD4UrIhW4KrknoNIkyx71TZpF85VLuIta/3TcwuhD5/oTkmEpXoAqxicfprLcwltxSm0uaoc84iqmzyKhNpH3H1p+hMTk+lE3hZqYCiXW1gHy0ivHyWJeCbNerOEaW7T2p4qkplOiz91XSKnQq/M0KuNT6VqLiHMyxf4oeTGIROUMS7yM7qLJv5dDEfJ0SdnrKSycp+8rS8QuqDb0u/cmjbNJbfbsetk+15NULA0rR8MFMziefTrMLF25JJFrjuvt0HWPOtZnVYXfVOPTP7Sr00oul9zxBsndRvur1iPpGHp2mVKVmlEBplWc5Tv5Qdynrqs4ueeSXCtRUB0A6CGY2HVixarWm/I/IyrMlpzfCIAMTVReVMPKU6tw3UtepMMphHKcKe0W99QlmFJCLC33YqD687yidNYtSWkVovbPSHsg04uuVubdSFM5UtJKjqDuQnzj0+lopaGosRsRe4vGL+yzh8U7ALc0u6DNuKduRcWGnyjcWrrSUlI11v+L+UWocRRBN/ITcZui6rKtrpp9OsM3AQrbxC1yNgD2h84AtVk331J7wg6lKSNAUpsM2vzh4wj5hgvA6XCdbdYjQyozWZxQIFgk20tEhMKUq6UnKRqRbaHlNkkOWKyEt/F4uncQBsqMywahxFdcKrtS0s20nKDub5h5RalMm6koWFJJ+6BvEDh9tb85PVAlxoTkwpaFEAjLsNPlFkTLqRlzqSskXKT4QP4w7Yo1alOW667yw0tRvvoT6bQo8hRdClgLv+MaDtYCDBIX4WykkGxSq5F/nCzoaW0gCyXBoCm59YQQYKYLBUWilQUoLcSqyrdNO3pFK4i8RJfC0sqWllB2pOAgNqsQ0PxHzgeIvEpjCza5SXDb1WUnKFIOjY7q848+z087PTLr8w4p11wlSlK3JhrZyMzM9v7Ovv+gWdnnZx9cxMOqdeWbqWs3JMVSt1JUwtTDSvAPiI6+UPKrUt2mj4rWJHSIUI+sVJz8If6dha+2t/L+4gloaDaDZO0LBuDBu3aITREXHQF46AAY6AjoAHtNqjtOeunVs7oi5yU83ONpcaUCD07Rn8OJGfdp72dpXqk7GJIz6eGcnNwY5C64cS/U1zDuJ5mhTCVNLPKv4m+h/3jYcN4hkq+wFsvFt+3ibtqkd48502rtVBsKQcqxoUneJunVWYpzyXWHVNLHUGLO99jgU5NuJL27Fx9D0R7uQCUrN1aZs3SF5dqxUGySr7pH84ouFuJMtUg2zUEtsTWiQ8R4D69o0JlTbiQsOBxvujRP0gNFXdC6PVBlDxiwKfPtPhGXULTYA29YtFPnEvyjTqllS1gWFrAecReLpMTElzcqc2bPdJ2hfDMwXaYwAMy0p1Ku8BOicCkrsLlWh8CU9IaPu/GkrSm/QJBvCzTmdakFRtrYjeEFISyghCLKtlClQgDfIHXG1IQu9rqUdPpFhpwu02kgHOSCEjXXSK+02CsXdKlA3AB0Bt1ixUxeVbJTbXUEde8Ku4M8F41klSGJ67LqTlLc878gVG0LSLgdwjPhQCbFNj3tFj9oSmCkcVa6ynRLim3hbbxJvFUo6r4dqqb62BtFfs9Fj/AGphcIU1qr11hh4XZ+NY6WH9CL9LSyVTS3lEFQ20uEjsOwipYMb91empxeXKlrIB1udf4RZ6NT5iemH5kNKm5V6VCw62pSUyajtmyixt+9aHR4RHJ7ZMIYLjS+RbmZCDpERRZUe4tlZuSDa3e5hNmozaKchwWmXkkoUW9P8AmHlA0+cWqnBso5U2yMq0dLX0UPIw9vfI1cIbYiS3KyxWgDx3CtLWPQxnbl33/CLqWbWHeLbiOqe9SuUeFaFeJNohsI05VXxRS5RIJ5sygaDpfWI586RJB+T3bwmpIpWB6VKhGQpl0kpJ76xfUpIFjp+6OukQ9CZ90kZdkAKQ2gAp2uB37xNPpb5RKAUAi4Cut4tpFfexsXkLCrISsHwgAnU+sIqSsAhRspYJve/9WhSZzJAA+EjKLa/OEQAhvrYDqOp6wCNkbNlWcJSokjdf4rb/ACh3NK90os2tCgVFBCCeqoSLSZx/W6gDbbr1EJ4iC2E02TbTnDrvNcAHRO1/rCioGlSqJaSlW2xlKE2yjWx6b7Q/eQts5nMpIt4RqQO145K1KGUp+zSTfobdTfyiKxJi6m4XlBMT7mUAXbQm2ZZ9IBspKK3J8DqaJQQ44vko65Tt52jMOI3GFuRZVTqE6VvapcmCBZPcJ7mKRjjinPYleW1KLVKSOoCEGylj96KCtfUmGNnCyc9y+zp/mKTMyuZeW66srcWbqUo6kxC1CokkttHXqR0g03OlzMhvQHTNDLl9orzn4RawfTtfaXL8hryyTe1yYENWIhzyh/8AEcG9YgNGIFvyjgzcbaQ55d/94HlQAVaOgI6AAY6AjoABjoDrHQAKNPLYWFtqKVDqIs1KxKh6zUx4F9FdDFVvAQ6MnHsU8jFryVqa5+ppbT2gUk3HQgxbsN8Q6hRAlsuc+WGhQvWwjFqfXJinkAEuN/hJ29ItFOrstOgALyuH7p3ixGaZmLcTIw5dcO31X9T0JL4tp+JaY+lDqWnAi5Zd8JJ7CE8HThIXLXUAFaAG9xGKNzCmzcKIPcGJ7DmLpqhTfMSQ4g/ElUPLVPqS7Wr8zdlqSFaeEK6K2vBnEpQgpczLJNwBpfSKhTuI9MqjTaXlKlnkq+BeqbesWdE+zUG87LodFviH6Qh14WwsW4PYQ35zaQQgHWwFyPUxO0xIS+lKzYIOlzcERDMtlRKllO3w2+kTUmm/L2FzrpeBEx5a9rWn+78TBNBvlpmpVCgn/SLRmOFSHWKpLkgcyXJA72jcfbDkiufw/PgZgWlsLX0ve9owPDc2mWqOVRyh1Bbuel4gl94nXMCxYRQpdPyqZDqFk6kbERoVAxfWcIYZrmHqSpiXpFdKTUUFoKW5l+EBW6R6RVeH4RKUibbeSjmJesDv9IsrZSttQsLdrQ9LZC+7K8lpyRkJhTTCRZNhrbKPKEaghymGVnOag5WsriFGwUnp8xFkmZZLsjObCzRtpt3ih1Ba68GipxRlECwuMpWR18hA1oEtFcqk973NvOoJ5SjonvF79nulKqfEiRUBdLALh0ue0UKop5ZWiwGVVtOkbr7JVFCqtUaitFwQGGye+5sYYluSJnxA9WSKCl1tSUZOXpmT1v1/2iWDrigvwFzSxN7ZheGcgn7NQTfMvQk6w7daUy0Lgkg21FrHe9ouFXsApKFNaFKCD1H9WiPnkq5Kk316JBvbv9YeJPNOZR5QI+De57xVcVYzo9BB94nkqc1+yTcqPbSAZKUYLcnom6M0VhZWSgkDQG1z2v3iBrldlpbE0y7MzSJWWlGkteNViVfe0+kZrWuPD7QLVJlg2nXxveLX06RllTrM3V5p6Ymn1uuurK1lR3JhNnMu9RrhxDlmvYr47qQ0uXoyVZti86NL9bCMgqtZm6vMqfm31vOq3KjDFStN4QdeN7J184jlJLuc1LJz5a8f8AuvJbGphg+8t89Up7d4VLWZRJufMx3LHyivKbZo8XArx/k+ZDTlwKUECHRQPSAya3iM6g35ZOlgIENQ4KRaA0EACQbA84EJAhS8F2gA/9k=" alt="Mohammad Joynal Abedin" class="w-full h-full object-cover">
+        </span>
+        <div class="min-w-0">
+          <span class="font-semibold text-sm sm:text-[15px] tracking-tight text-ink block truncate leading-tight">Mohammad Joynal Abedin</span>
+          <span class="text-[11px] font-medium text-kds block truncate leading-tight mt-0.5">B.Sc. in Textile Engineering</span>
+        </div>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-7 text-xs font-medium uppercase tracking-[0.12em] text-body">
+        <a href="#work" class="nav-link" data-nav="work">Experience</a>
+        <a href="#research" class="nav-link" data-nav="research">Thesis</a>
+        <a href="#capabilities" class="nav-link" data-nav="capabilities">Capabilities</a>
+        <a href="#leadership" class="nav-link" data-nav="leadership">Leadership</a>
+        <a href="#video-portfolio" class="nav-link" data-nav="video-portfolio">Video</a>
+        <a href="#education" class="nav-link" data-nav="education">Education</a>
+      </div>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="#schedule" class="magnetic inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-kds hover:bg-kdsDark text-white text-xs sm:text-sm font-semibold transition-colors shadow-md shadow-kds/20">
+          <i data-lucide="calendar" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+          <span class="hidden sm:inline">Schedule a Call</span>
+          <span class="sm:hidden">Contact</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer" class="lg:hidden w-10 h-10 rounded-full border border-line bg-ivory hover:bg-mint text-kds flex items-center justify-center transition-colors shrink-0">
+          <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer lg:hidden border-t border-line bg-ivory/98 backdrop-blur-xl">
+      <div>
+        <div class="px-5 py-4 flex flex-col divide-y divide-line/70">
+          <a href="#work" class="mobile-nav-link flex items-center justify-between py-3.5 text-sm font-medium text-ink">
+            <span><span class="font-mono text-xs text-kds mr-3">01</span>Industrial &amp; Work Experience</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-kds"></i>
+          </a>
+          <a href="#research" class="mobile-nav-link flex items-center justify-between py-3.5 text-sm font-medium text-ink">
+            <span><span class="font-mono text-xs text-kds mr-3">02</span>B.Sc. Thesis &amp; Lab Research</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-kds"></i>
+          </a>
+          <a href="#capabilities" class="mobile-nav-link flex items-center justify-between py-3.5 text-sm font-medium text-ink">
+            <span><span class="font-mono text-xs text-kds mr-3">03</span>Core Capabilities</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-kds"></i>
+          </a>
+          <a href="#leadership" class="mobile-nav-link flex items-center justify-between py-3.5 text-sm font-medium text-ink">
+            <span><span class="font-mono text-xs text-kds mr-3">04</span>Organizational Leadership</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-kds"></i>
+          </a>
+          <a href="#video-portfolio" class="mobile-nav-link flex items-center justify-between py-3.5 text-sm font-medium text-ink">
+            <span><span class="font-mono text-xs text-kds mr-3">05</span>Video Editing &amp; Reel</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-kds"></i>
+          </a>
+          <a href="#education" class="mobile-nav-link flex items-center justify-between py-3.5 text-sm font-medium text-ink">
+            <span><span class="font-mono text-xs text-kds mr-3">06</span>Academic Foundation</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-kds"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO (Soft Cream + Deep KDS Corporate Green + Clean Uniform Typography) -->
+  <header id="home" class="relative min-h-[70vh] lg:min-h-[86vh] flex items-center pt-24 sm:pt-28 pb-12 sm:pb-20 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 w-full relative">
+
+      <!-- Rotating Circular "Open To Work" Badge (Desktop & Large Tablet) -->
+      <a href="#schedule" aria-label="Open to full-time job opportunities — jump to contact" class="hidden lg:flex absolute top-2 right-8 xl:right-10 spin-badge-wrap z-20">
+        <svg viewBox="0 0 200 200" class="spin-badge" width="144" height="144">
+          <defs>
+            <path id="openWorkCircle" d="M 100,100 m -74,0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0" />
+          </defs>
+          <text font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.4" fill="#00502D">
+            <textPath href="#openWorkCircle" textLength="450">OPEN TO WORK • TEXTILE ENGINEER • FULL-TIME • </textPath>
+          </text>
+        </svg>
+        <div class="spin-badge-center">
+          <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+        </div>
+      </a>
+
+      <div class="max-w-4xl">
+        <!-- Availability Pill + Smooth Role Ticker -->
+        <div class="reveal hero-stagger flex flex-wrap items-center gap-3 mb-7">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-kds text-white text-xs font-semibold tracking-wide shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-[#6EE7B7] animate-pulse"></span>
+            Open to Full-Time Job Opportunities
+          </span>
+          <span class="text-xs sm:text-sm text-kds font-medium flex items-center gap-2">
+            <span class="hidden sm:inline text-line">|</span>
+            <span class="role-ticker-wrap" aria-live="polite">
+              <span class="role-ticker-item is-current">KDS Knit Composite Intern</span>
+              <span class="role-ticker-item">ISO Fastness Researcher</span>
+              <span class="role-ticker-item">Workflow Automation Builder</span>
+              <span class="role-ticker-item">Visual Storyteller &amp; Editor</span>
+            </span>
+          </span>
+        </div>
+
+        <!-- Clean, Realistic, Single-Font Hero Headline (Plus Jakarta Sans — zero font mixing) -->
+        <h1 class="font-sans text-[2rem] sm:text-5xl md:text-[3.75rem] lg:text-[4.1rem] font-bold text-ink leading-[1.12] sm:leading-[1.08] tracking-[-0.03em] mb-5 sm:mb-7">
+          <span class="line-mask"><span class="line-inner">Textile Engineering,</span></span>
+          <span class="line-mask"><span class="line-inner line-2 text-kds">Creative Media &amp; Leadership.</span></span>
+        </h1>
+
+        <!-- Executive Recruiter Summary -->
+        <p class="reveal hero-stagger d-2 text-base sm:text-lg md:text-[1.15rem] text-body leading-[1.75] max-w-2xl mb-8 sm:mb-9 font-normal">
+          I am <strong class="text-ink font-semibold">Mohammad Joynal Abedin</strong> — a Textile Engineering undergraduate at JTEC (BUTEX · 7th Semester) with 2 months of hands-on export knit composite training at <strong class="text-ink font-semibold">KDS Textile Mills Ltd. (Unit 2)</strong> and ISO-tested dyeing research. I bring mill-floor discipline, structured problem-solving, and digital adaptability to modern textile teams.
+        </p>
+
+        <!-- Primary CTAs -->
+        <div class="reveal hero-stagger d-3 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5">
+          <a href="#work" class="magnetic inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-kds hover:bg-kdsDark text-white text-sm sm:text-base font-semibold shadow-lg shadow-kds/20">
+            <span>Explore Experience &amp; Thesis</span>
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+          </a>
+          <a href="https://calendly.com/joynal-services/30min" target="_blank" rel="noreferrer" class="magnetic inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full border border-kds/30 bg-ivory hover:border-kds hover:bg-mint text-kds text-sm sm:text-base font-semibold">
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+            <span>Book a 30-Min Interview</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- CONTINUOUS SINGLE-LINE SKILLS MARQUEE (Deep KDS Green + Clean White Plus Jakarta Sans) -->
+  <div class="bg-kds text-white py-5 border-y border-kdsDark overflow-hidden">
+    <div class="marquee-band overflow-hidden">
+      <div class="flex w-max marquee-track">
+        <div class="flex items-center gap-8 sm:gap-11 pr-8 sm:pr-11 font-sans text-sm sm:text-[15px] font-semibold tracking-[0.06em] uppercase">
+          <span>Circular Knitting</span><span class="text-white/40">•</span>
+          <span>Dyeing &amp; Lab</span><span class="text-white/40">•</span>
+          <span>Rotary AOP</span><span class="text-white/40">•</span>
+          <span>Open-Width Finishing</span><span class="text-white/40">•</span>
+          <span>ISO / AATCC QA</span><span class="text-white/40">•</span>
+          <span>4-Point Inspection</span><span class="text-white/40">•</span>
+          <span>Fabric Engineering</span><span class="text-white/40">•</span>
+          <span>CapCut Pro</span><span class="text-white/40">•</span>
+          <span>Technical SEO</span><span class="text-white/40">•</span>
+          <span>Google Apps Script</span><span class="text-white/40">•</span>
+          <span>Leadership</span><span class="text-white/40">•</span>
+          <span>Canva</span><span class="text-white/40">•</span>
+        </div>
+        <div class="flex items-center gap-8 sm:gap-11 pr-8 sm:pr-11 font-sans text-sm sm:text-[15px] font-semibold tracking-[0.06em] uppercase" aria-hidden="true">
+          <span>Circular Knitting</span><span class="text-white/40">•</span>
+          <span>Dyeing &amp; Lab</span><span class="text-white/40">•</span>
+          <span>Rotary AOP</span><span class="text-white/40">•</span>
+          <span>Open-Width Finishing</span><span class="text-white/40">•</span>
+          <span>ISO / AATCC QA</span><span class="text-white/40">•</span>
+          <span>4-Point Inspection</span><span class="text-white/40">•</span>
+          <span>Fabric Engineering</span><span class="text-white/40">•</span>
+          <span>CapCut Pro</span><span class="text-white/40">•</span>
+          <span>Technical SEO</span><span class="text-white/40">•</span>
+          <span>Google Apps Script</span><span class="text-white/40">•</span>
+          <span>Leadership</span><span class="text-white/40">•</span>
+          <span>Canva</span><span class="text-white/40">•</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SNAPSHOT METRICS & STATEMENT -->
+  <section id="about" class="py-12 sm:py-16 lg:py-20 border-b border-line">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 reveal">
+          <p class="font-mono text-xs uppercase tracking-[0.14em] text-kds font-semibold mb-3">Approach</p>
+          <p class="text-2xl sm:text-3xl font-semibold text-ink leading-[1.35] tracking-[-0.02em]">
+            From circular knitting and dye-house lab dips to open-width finishing and 4-point inspection — built on real floor experience and data-backed execution.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-4 reveal d-1">
+          <div class="soft-card bg-ivory border border-line rounded-2xl p-5 sm:p-6">
+            <p class="font-sans text-3xl sm:text-4xl font-bold tracking-tight text-kds"><span class="count-up" data-target="5" data-decimals="0">5</span>+</p>
+            <p class="text-xs font-medium text-muted mt-1.5">KDS Mill Rotations</p>
+          </div>
+          <div class="soft-card bg-ivory border border-line rounded-2xl p-5 sm:p-6">
+            <p class="font-sans text-3xl sm:text-4xl font-bold tracking-tight text-kds"><span class="count-up" data-target="3.26" data-decimals="2">3.26</span></p>
+            <p class="text-xs font-medium text-muted mt-1.5">CGPA · 7th Semester</p>
+          </div>
+          <div class="soft-card bg-ivory border border-line rounded-2xl p-5 sm:p-6">
+            <p class="font-sans text-3xl sm:text-4xl font-bold tracking-tight text-kds"><span class="count-up" data-target="1" data-decimals="0">1</span>+ <span class="text-xl sm:text-2xl font-semibold">Year</span></p>
+            <p class="text-xs font-medium text-muted mt-1.5">Video Editing &amp; Storytelling</p>
+          </div>
+          <div class="soft-card bg-ivory border border-line rounded-2xl p-5 sm:p-6">
+            <p class="font-sans text-3xl sm:text-4xl font-bold tracking-tight text-kds"><span class="count-up" data-target="30" data-decimals="0">30</span>%</p>
+            <p class="text-xs font-medium text-muted mt-1.5">Organic SEO Lift</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 · INDUSTRIAL & WORK EXPERIENCE (Merged KDS 5 Rotations + ISO/AATCC & ASTM D5430) -->
+  <section id="work" class="py-14 sm:py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.14em] text-kds font-semibold mb-2.5">01 / Industrial &amp; Professional Record</p>
+          <h2 class="text-3xl sm:text-5xl font-bold text-ink tracking-[-0.025em]">Work Experience</h2>
+        </div>
+        <p class="text-sm text-body max-w-md">Hands-on knit composite mill training paired with real-world digital optimization and video production.</p>
+      </div>
+
+      <!-- Featured Merged KDS Textile Mills Ltd. (Unit 2) Card with Deep KDS Green Header -->
+      <article class="reveal reveal-scale soft-card bg-ivory border border-kds/20 rounded-3xl overflow-hidden mb-8 shadow-[0_18px_46px_-30px_rgba(0,80,45,0.22)]">
+        <div class="p-6 sm:p-9 bg-kds text-white">
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="font-mono text-[11px] uppercase tracking-wider px-3 py-1 rounded-full bg-white/15 text-white font-medium">2-Month Industrial Training</span>
+                <span class="font-mono text-[11px] uppercase tracking-wider px-3 py-1 rounded-full bg-white text-kds font-semibold">100% Export Knit Composite</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Industrial Intern — KDS Textile Mills Ltd. (Unit 2)</h3>
+              <p class="text-sm text-white/80 mt-1.5 flex items-center gap-1.5 font-medium">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                <span>Chattogram, Bangladesh</span>
+              </p>
+            </div>
+            <div class="lg:text-right shrink-0">
+              <p class="font-mono text-xs font-semibold text-white uppercase tracking-wider">5 Core Rotations + QA Standards</p>
+              <p class="text-xs text-white/75 mt-1">Knitting · Dyeing &amp; Lab · AOP · Finishing · ISO/AATCC QA</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-9">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-3">Inspect Rotations &amp; Quality Standards</p>
+          <div class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="KDS Textile Mills Rotations">
+            <button type="button" class="kds-tab tab-btn is-selected px-4 py-2 rounded-full border border-line text-xs font-semibold tracking-wide" data-kds="all">All 5 Rotations</button>
+            <button type="button" class="kds-tab tab-btn px-4 py-2 rounded-full border border-line bg-cream text-body hover:border-kds text-xs font-semibold tracking-wide" data-kds="knitting">Knitting</button>
+            <button type="button" class="kds-tab tab-btn px-4 py-2 rounded-full border border-line bg-cream text-body hover:border-kds text-xs font-semibold tracking-wide" data-kds="dyeing">Dyeing &amp; Lab</button>
+            <button type="button" class="kds-tab tab-btn px-4 py-2 rounded-full border border-line bg-cream text-body hover:border-kds text-xs font-semibold tracking-wide" data-kds="aop">AOP</button>
+            <button type="button" class="kds-tab tab-btn px-4 py-2 rounded-full border border-line bg-cream text-body hover:border-kds text-xs font-semibold tracking-wide" data-kds="finishing">Open-Width Finishing</button>
+            <button type="button" class="kds-tab tab-btn px-4 py-2 rounded-full border border-line bg-cream text-body hover:border-kds text-xs font-semibold tracking-wide" data-kds="qa">QA &amp; ISO/AATCC</button>
+          </div>
+
+          <div id="kds-panel"></div>
+        </div>
+      </article>
+
+      <!-- Clean Uniform Work Experience Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <article class="reveal soft-card bg-ivory border border-line rounded-3xl overflow-hidden flex flex-col">
+          <div class="bg-kds text-white px-7 sm:px-8 py-6">
+            <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3.5">
+              <span class="font-mono text-[11px] font-medium text-white bg-white/15 border border-white/20 px-3 py-1 rounded-full">Aug 2024 — Oct 2025</span>
+              <span class="font-mono text-[11px] font-semibold text-white/75 uppercase tracking-wider">Media &amp; Research</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Video Editor &amp; Researcher</h3>
+            <p class="text-sm font-medium text-mint mt-1">Del H Khan Channel</p>
+          </div>
+          <div class="p-7 sm:p-8 flex-1">
+            <ul class="space-y-3 text-sm text-body leading-relaxed">
+              <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>Owned the full post-production pipeline for long-form and short-form YouTube content from raw footage review through final export.</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>Conducted multi-source background research and fact-checking prior to scripting, balancing credibility with strong audience retention.</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="reveal d-1 soft-card bg-ivory border border-line rounded-3xl overflow-hidden flex flex-col">
+          <div class="bg-kds text-white px-7 sm:px-8 py-6">
+            <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3.5">
+              <span class="font-mono text-[11px] font-medium text-white bg-white/15 border border-white/20 px-3 py-1 rounded-full">Aug 2022 — Feb 2023</span>
+              <span class="font-mono text-[11px] font-semibold text-white/75 uppercase tracking-wider">Digital Growth</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Technical SEO Optimizer</h3>
+            <p class="text-sm font-medium text-mint mt-1">Western Furniture</p>
+          </div>
+          <div class="p-7 sm:p-8 flex-1">
+            <ul class="space-y-3 text-sm text-body leading-relaxed">
+              <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>Led end-to-end technical SEO audits identifying crawl issues, broken links, and structural optimization gaps.</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>Translated search analytics into prioritized on-page and backend fixes, delivering up to a <strong class="text-ink font-semibold">30% increase in organic visibility</strong>.</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02 · B.SC. THESIS & LAB RESEARCH (Preserved Interactive ISO Matrix, Ranking & Treatments — Clean Uniform Font & KDS Green) -->
+  <section id="research" class="py-14 sm:py-20 lg:py-24 bg-sand/60 border-y border-line">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.14em] text-kds font-semibold mb-2.5">02 / Undergraduate Research · FE 414</p>
+          <h2 class="text-3xl sm:text-5xl font-bold text-ink tracking-[-0.025em]">B.Sc. Thesis Project</h2>
+        </div>
+        <div class="text-xs sm:text-sm text-muted md:text-right">
+          <p class="text-kds font-semibold">JTEC Textile Testing Laboratory</p>
+          <p class="mt-0.5">Supervisor: <strong class="text-ink font-bold">Md. Al-Amin, Assistant Professor</strong></p>
+        </div>
+      </div>
+
+      <div class="reveal reveal-scale bg-ivory border border-line rounded-3xl overflow-hidden shadow-[0_18px_46px_-30px_rgba(0,59,33,0.16)]">
+        <div class="p-6 sm:p-9 border-b border-line">
+          <div class="flex flex-wrap gap-2 mb-3.5">
+            <span class="px-3 py-1 rounded-full bg-kds text-white text-xs font-semibold">Sustainable Natural Dyeing</span>
+            <span class="px-3 py-1 rounded-full bg-mint text-kds text-xs font-semibold">100% Cotton Single Jersey</span>
+            <span class="px-3 py-1 rounded-full bg-cream border border-line text-body text-xs font-medium">4 ISO Fastness Standards</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-bold text-ink leading-snug tracking-tight max-w-4xl">
+            Natural Dyeing of Cellulosic Fabric Using Turmeric Powder: Evaluation of Color Fastness &amp; Functional Properties
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-line">
+          <!-- Concise Recruiter Brief -->
+          <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div class="space-y-5">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-kds font-semibold mb-1.5">Study Overview</p>
+                <p class="text-sm text-body leading-relaxed">
+                  Compared four heavy-metal-free treatments using <span class="font-medium text-ink">Curcuma longa</span> turmeric stock (10 g/L, 20% owf, 1:20 LR) on 100% cotton single jersey — separating <strong class="text-ink font-semibold">shade change</strong> from <strong class="text-ink font-semibold">6-fiber multifiber staining</strong> across ISO lab audits.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-4 rounded-2xl bg-kds text-white">
+                  <p class="font-mono text-[10px] uppercase tracking-wider text-white/75">Top Performer</p>
+                  <p class="text-lg font-bold mt-1">S4 · Baking Soda</p>
+                  <p class="text-xs text-white/80 mt-0.5">Grade 4-5 dry &amp; wet rub</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-mint border border-kds/15">
+                  <p class="font-mono text-[10px] uppercase tracking-wider text-kds">Key Bottleneck</p>
+                  <p class="text-lg font-bold text-ink mt-1">Grade 1–2 Wash</p>
+                  <p class="text-xs text-body mt-0.5">Hot alkaline soap fading</p>
+                </div>
+              </div>
+
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-kds font-semibold mb-1.5">Industrial Conclusion</p>
+                <p class="text-sm text-body leading-relaxed">
+                  All samples achieved <strong class="text-ink font-semibold">Grade 4-5</strong> dry rubbing and water/perspiration shade stability, making cold mild-detergent care viable today. Future scale-up targets <strong class="text-ink font-semibold">cationic chitosan</strong> (Bangladeshi shrimp-shell waste) or plant tannins to lift hot-wash retention toward Grade 4–5.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-line flex flex-wrap gap-2 font-mono text-[11px] text-muted">
+              <span>ISO 105-C10 (Mod.)</span><span>·</span><span>ISO 105-E01</span><span>·</span><span>ISO 105-E04</span><span>·</span><span>ISO 105-X12</span>
+            </div>
+          </div>
+
+          <!-- Interactive Audited Lab Data -->
+          <div class="lg:col-span-7 p-6 sm:p-8 bg-cream/65">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-kds font-semibold">Interactive Audited Lab Results</p>
+              <div class="inline-flex p-1 rounded-full bg-ivory border border-line" role="tablist" aria-label="Thesis Data Tabs">
+                <button type="button" class="thesis-tab tab-btn is-selected px-4 py-1.5 rounded-full text-xs font-semibold" data-thesis="ranking">Ranking</button>
+                <button type="button" class="thesis-tab tab-btn px-4 py-1.5 rounded-full text-xs font-semibold text-body" data-thesis="matrix">ISO Matrix</button>
+                <button type="button" class="thesis-tab tab-btn px-4 py-1.5 rounded-full text-xs font-semibold text-body" data-thesis="recipes">Treatments</button>
+              </div>
+            </div>
+
+            <div id="thesis-panel"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 · CORE CAPABILITIES -->
+  <section id="capabilities" class="py-14 sm:py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+      <div class="reveal mb-12">
+        <p class="font-mono text-xs uppercase tracking-[0.14em] text-kds font-semibold mb-2.5">03 / Technical &amp; Creative Edge</p>
+        <h2 class="heading-accent text-3xl sm:text-5xl font-bold text-ink tracking-[-0.025em]">Core Capabilities</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
+        <div class="reveal soft-card bg-ivory border border-line rounded-3xl overflow-hidden flex flex-col">
+          <div class="bg-kds text-white px-7 sm:px-8 pt-7 pb-6">
+            <div class="w-12 h-12 rounded-2xl bg-white/15 border border-white/20 text-white flex items-center justify-center mb-5">
+              <i data-lucide="factory" class="w-5 h-5"></i>
+            </div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-white/75 font-semibold mb-1.5">01 · Mill &amp; Lab</p>
+            <h3 class="text-xl sm:text-[1.35rem] font-bold text-white tracking-tight leading-snug">Knit Composite &amp; QA</h3>
+          </div>
+          <ul class="p-7 sm:p-8 space-y-3.5 text-sm text-body leading-relaxed flex-1">
+            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>Circular Knitting (Single &amp; Double Jersey)</span></li>
+            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>Reactive/Disperse Dyeing &amp; Rotary AOP</span></li>
+            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>Open-Width Finishing (Slitting, Stenter, Compactor)</span></li>
+            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>ISO/AATCC Fastness, pH &amp; 4-Point QA (ASTM D5430)</span></li>
+          </ul>
+        </div>
+
+        <div class="reveal d-1 soft-card bg-ivory border border-line rounded-3xl overflow-hidden flex flex-col">
+          <div class="bg-kds text-white px-7 sm:px-8 pt-7 pb-6">
+            <div class="w-12 h-12 rounded-2xl bg-white/15 border border-white/20 text-white flex items-center justify-center mb-5">
+              <i data-lucide="cpu" class="w-5 h-5"></i>
+            </div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-white/75 font-semibold mb-1.5">02 · Digital Systems</p>
+            <h3 class="text-xl sm:text-[1.35rem] font-bold text-white tracking-tight leading-snug">Automation &amp; Analytics</h3>
+          </div>
+          <ul class="p-7 sm:p-8 space-y-3.5 text-sm text-body leading-relaxed flex-1">
+            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>Google Apps Script Workflow Automation</span></li>
+            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>Technical SEO Audits &amp; Search Analytics</span></li>
+            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>AI-Assisted Reporting &amp; Documentation</span></li>
+            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>Structured Data-Driven Problem Solving</span></li>
+          </ul>
+        </div>
+
+        <div class="reveal d-2 soft-card bg-ivory border border-line rounded-3xl overflow-hidden flex flex-col">
+          <div class="bg-kds text-white px-7 sm:px-8 pt-7 pb-6">
+            <div class="w-12 h-12 rounded-2xl bg-white/15 border border-white/20 text-white flex items-center justify-center mb-5">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-white/75 font-semibold mb-1.5">03 · People &amp; Media</p>
+            <h3 class="text-xl sm:text-[1.35rem] font-bold text-white tracking-tight leading-snug">Leadership &amp; Storytelling</h3>
+          </div>
+          <ul class="p-7 sm:p-8 space-y-3.5 text-sm text-body leading-relaxed flex-1">
+            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>Cross-Functional Team &amp; Event Logistics</span></li>
+            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>Industry-Academia Stakeholder Networking</span></li>
+            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>Research-Backed Scripting &amp; Video Editing</span></li>
+            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>CapCut Pro, Premiere Pro &amp; Canva Design</span></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 04 · ORGANIZATIONAL LEADERSHIP -->
+  <section id="leadership" class="py-14 sm:py-20 lg:py-24 bg-sand/50 border-t border-line">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+      <div class="reveal mb-12">
+        <p class="font-mono text-xs uppercase tracking-[0.14em] text-kds font-semibold mb-2.5">04 / Management &amp; Community Impact</p>
+        <h2 class="heading-accent text-3xl sm:text-5xl font-bold text-ink tracking-[-0.025em]">Organizational Leadership</h2>
+      </div>
+
+      <div class="space-y-5">
+        <article class="reveal soft-card bg-ivory border border-line rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch">
+          <div class="md:col-span-4 lg:col-span-3 bg-kds text-white p-6 sm:p-7 flex flex-col justify-center">
+            <span class="font-mono text-[11px] px-3 py-1 rounded-full bg-white/15 border border-white/20 text-white font-medium self-start">Apr 2026 — Jan 2027</span>
+            <p class="text-base sm:text-lg font-bold text-white mt-3 leading-snug">Spondon Blood Society</p>
+          </div>
+          <div class="md:col-span-8 lg:col-span-9 p-6 sm:p-8">
+            <h3 class="text-xl sm:text-2xl font-bold text-ink tracking-tight mb-3">General Secretary</h3>
+            <ul class="space-y-2.5 text-sm text-body leading-relaxed">
+              <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>Built the society's official website (<span class="font-mono text-xs text-kds font-medium">spondonbloodsociety.jtec.com</span>) from scratch to centralize donor registration and outreach.</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>Expanded blood donation drives across rural villages, municipalities, and academic institutions, partnering with the Jahedi Foundation for Jhenaidah's largest public health campaign.</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="reveal d-1 soft-card bg-ivory border border-line rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch">
+          <div class="md:col-span-4 lg:col-span-3 bg-kds text-white p-6 sm:p-7 flex flex-col justify-center">
+            <span class="font-mono text-[11px] px-3 py-1 rounded-full bg-white/15 border border-white/20 text-white font-medium self-start">May 2026 — Jan 2027</span>
+            <p class="text-base sm:text-lg font-bold text-white mt-3 leading-snug">JTEC Career Club</p>
+          </div>
+          <div class="md:col-span-8 lg:col-span-9 p-6 sm:p-8">
+            <h3 class="text-xl sm:text-2xl font-bold text-ink tracking-tight mb-3">Vice President</h3>
+            <ul class="space-y-2.5 text-sm text-body leading-relaxed">
+              <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>Directed cross-functional planning and execution of <strong class="text-ink font-semibold">Textile Olympiad 4.0</strong> in strategic partnership with SheSTEM.</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>Conceived and hosted "Mastering Impactful Communication" with Mr. Ariful Islam Joney (Deputy Manager, Epyllion Group), connecting students directly with textile executives.</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="reveal d-2 soft-card bg-ivory border border-line rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch">
+          <div class="md:col-span-4 lg:col-span-3 bg-kds text-white p-6 sm:p-7 flex flex-col justify-center">
+            <span class="font-mono text-[11px] px-3 py-1 rounded-full bg-white/15 border border-white/20 text-white font-medium self-start">2024</span>
+            <p class="text-base sm:text-lg font-bold text-white mt-3 leading-snug">Swapnochura Voluntary Org.</p>
+            <span class="inline-flex items-center gap-1.5 mt-3 px-3 py-1 rounded-full bg-white text-kdsDark text-[11px] font-semibold self-start">
+              <i data-lucide="award" class="w-3.5 h-3.5 text-kds"></i> Best Volunteer 2024
+            </span>
+          </div>
+          <div class="md:col-span-8 lg:col-span-9 p-6 sm:p-8">
+            <h3 class="text-xl sm:text-2xl font-bold text-ink tracking-tight mb-3">Volunteer &amp; Relief Coordinator</h3>
+            <ul class="space-y-2.5 text-sm text-body leading-relaxed">
+              <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>Executed a flood relief operation in Paikgacha, Khulna, managing emergency aid distribution for approximately <strong class="text-ink font-semibold">300 affected families</strong>.</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>Led Ramadan/Eid aid, winter clothing drives, orphanage food programs, and educational support for underprivileged students.</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 05 · VIDEO PORTFOLIO (Rich Deep KDS Corporate Green + Pure White Typography) -->
+  <section id="video-portfolio" class="py-14 sm:py-20 lg:py-24 bg-kds text-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.14em] text-white/70 font-semibold mb-2.5">05 / Creative Portfolio</p>
+          <h2 class="text-3xl sm:text-5xl font-bold text-white tracking-[-0.025em]">Video Editing &amp; Storytelling</h2>
+          <p class="text-white/80 text-sm sm:text-base mt-3 max-w-xl leading-relaxed">Translating research and ideas into clean, high-retention visual narratives across YouTube, brand ads, and documentaries.</p>
+        </div>
+        <a href="https://joynal-portfolio.my.canva.site" target="_blank" rel="noreferrer" class="magnetic inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white text-kds hover:bg-cream font-semibold text-sm transition-colors self-start md:self-auto shrink-0 shadow-lg shadow-black/15">
+          <span>View Full Editing Portfolio</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="reveal bg-white/[0.08] hover:bg-white/[0.13] border border-white/15 rounded-2xl p-6 transition-all duration-300">
+          <div class="w-10 h-10 rounded-xl bg-white/15 text-white flex items-center justify-center mb-4"><i data-lucide="video" class="w-5 h-5"></i></div>
+          <h3 class="text-lg font-bold text-white mb-2">Del H Khan YouTube Content</h3>
+          <p class="text-sm text-white/75 leading-relaxed">Long-form &amp; short-form episodes — researched, scripted, and edited end-to-end.</p>
+        </div>
+
+        <div class="reveal d-1 bg-white/[0.08] hover:bg-white/[0.13] border border-white/15 rounded-2xl p-6 transition-all duration-300">
+          <div class="w-10 h-10 rounded-xl bg-white/15 text-white flex items-center justify-center mb-4"><i data-lucide="mic" class="w-5 h-5"></i></div>
+          <h3 class="text-lg font-bold text-white mb-2">JTEC Debate Club Promos</h3>
+          <p class="text-sm text-white/75 leading-relaxed">High-energy promotional edits built to drive turnout for campus debate events.</p>
+        </div>
+
+        <div class="reveal d-2 bg-white/[0.08] hover:bg-white/[0.13] border border-white/15 rounded-2xl p-6 transition-all duration-300">
+          <div class="w-10 h-10 rounded-xl bg-white/15 text-white flex items-center justify-center mb-4"><i data-lucide="trophy" class="w-5 h-5"></i></div>
+          <h3 class="text-lg font-bold text-white mb-2">Competition Entries</h3>
+          <p class="text-sm text-white/75 leading-relaxed">Precision pacing, motion timing, and narrative edits for editing competitions.</p>
+        </div>
+
+        <div class="reveal bg-white/[0.08] hover:bg-white/[0.13] border border-white/15 rounded-2xl p-6 transition-all duration-300">
+          <div class="w-10 h-10 rounded-xl bg-white/15 text-white flex items-center justify-center mb-4"><i data-lucide="megaphone" class="w-5 h-5"></i></div>
+          <h3 class="text-lg font-bold text-white mb-2">Commercial &amp; Promo Ads</h3>
+          <p class="text-sm text-white/75 leading-relaxed">Product and brand-focused ad edits engineered for audience engagement and reach.</p>
+        </div>
+
+        <div class="reveal d-1 bg-white/[0.08] hover:bg-white/[0.13] border border-white/15 rounded-2xl p-6 transition-all duration-300">
+          <div class="w-10 h-10 rounded-xl bg-white/15 text-white flex items-center justify-center mb-4"><i data-lucide="clapperboard" class="w-5 h-5"></i></div>
+          <h3 class="text-lg font-bold text-white mb-2">Documentary Content</h3>
+          <p class="text-sm text-white/75 leading-relaxed">Fact-checked, narrative-driven socio-political documentary storytelling.</p>
+        </div>
+
+        <div class="reveal d-2 bg-white/[0.08] hover:bg-white/[0.13] border border-white/15 rounded-2xl p-6 transition-all duration-300">
+          <div class="w-10 h-10 rounded-xl bg-white/15 text-white flex items-center justify-center mb-4"><i data-lucide="flag" class="w-5 h-5"></i></div>
+          <h3 class="text-lg font-bold text-white mb-2">Organizational Branding</h3>
+          <p class="text-sm text-white/75 leading-relaxed">Branded event recaps and promotional campaigns for campus and community initiatives.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 06 · ACADEMIC FOUNDATION (CGPA 3.26 · 7th Semester) -->
+  <section id="education" class="py-14 sm:py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+      <div class="reveal mb-12">
+        <p class="font-mono text-xs uppercase tracking-[0.14em] text-kds font-semibold mb-2.5">06 / Academic Roots</p>
+        <h2 class="heading-accent text-3xl sm:text-5xl font-bold text-ink tracking-[-0.025em]">Academic Foundation</h2>
+      </div>
+
+      <div class="reveal reveal-scale soft-card bg-ivory border border-kds/20 rounded-3xl p-6 sm:p-9 mb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.12em] text-kds font-semibold">7th Semester · B.Sc. Engineering</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight mt-1.5">B.Sc. in Textile Engineering</h3>
+            <p class="text-body text-sm sm:text-base mt-1">Jhenaidah Textile Engineering College (JTEC), Affiliated by BUTEX</p>
+          </div>
+          <div class="px-5 py-2.5 rounded-full bg-kds text-white font-mono text-sm font-semibold self-start md:self-center whitespace-nowrap shadow-sm">
+            CGPA: 3.26 / 4.00 · 7th Semester
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
+        <div class="reveal soft-card bg-ivory border border-line rounded-2xl p-6 flex items-start justify-between gap-4">
+          <div>
+            <h4 class="text-lg font-bold text-ink">Higher Secondary Certificate (HSC)</h4>
+            <p class="text-sm text-body mt-1">QBSM City Corporation College, Chattogram · Science</p>
+          </div>
+          <span class="font-mono text-xs px-3 py-1.5 rounded-full bg-mint text-kds font-semibold shrink-0">GPA 4.33</span>
+        </div>
+        <div class="reveal d-1 soft-card bg-ivory border border-line rounded-2xl p-6 flex items-start justify-between gap-4">
+          <div>
+            <h4 class="text-lg font-bold text-ink">Secondary School Certificate (SSC)</h4>
+            <p class="text-sm text-body mt-1">NMC Model High School, Chattogram · Science</p>
+          </div>
+          <span class="font-mono text-xs px-3 py-1.5 rounded-full bg-mint text-kds font-semibold shrink-0">GPA 4.72</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-8 border-t border-line">
+        <div class="reveal soft-card bg-ivory border border-line rounded-3xl overflow-hidden">
+          <div class="bg-kds text-white px-6 py-4 flex items-center justify-between gap-3">
+            <h4 class="text-sm sm:text-base font-bold tracking-tight flex items-center gap-2.5 text-white">
+              <i data-lucide="award" class="w-4 h-4 text-mint shrink-0"></i>
+              <span>Certifications &amp; Courses</span>
+            </h4>
+            <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-white/75">04 Completed</span>
+          </div>
+          <ul class="p-6 divide-y divide-line/70 text-sm text-body">
+            <li class="flex items-start gap-3.5 py-3 first:pt-0 last:pb-0"><span class="text-kds font-mono text-xs font-semibold mt-0.5 shrink-0">01</span><span class="leading-relaxed"><strong class="text-ink font-semibold">SEO Techniques</strong> — <span class="text-muted">European Open University</span></span></li>
+            <li class="flex items-start gap-3.5 py-3 first:pt-0 last:pb-0"><span class="text-kds font-mono text-xs font-semibold mt-0.5 shrink-0">02</span><span class="leading-relaxed"><strong class="text-ink font-semibold">Professional Video Editing in CapCut</strong> — <span class="text-muted">Udemy</span></span></li>
+            <li class="flex items-start gap-3.5 py-3 first:pt-0 last:pb-0"><span class="text-kds font-mono text-xs font-semibold mt-0.5 shrink-0">03</span><span class="leading-relaxed"><strong class="text-ink font-semibold">Communication Masterclass</strong> — <span class="text-muted">10 Minute School</span></span></li>
+            <li class="flex items-start gap-3.5 py-3 first:pt-0 last:pb-0"><span class="text-kds font-mono text-xs font-semibold mt-0.5 shrink-0">04</span><span class="leading-relaxed"><strong class="text-ink font-semibold">AI Prompting &amp; Smart Textile Evolution</strong> — <span class="text-muted">Amader AI</span></span></li>
+          </ul>
+        </div>
+        <div class="reveal d-1 soft-card bg-ivory border border-line rounded-3xl overflow-hidden">
+          <div class="bg-kds text-white px-6 py-4 flex items-center justify-between gap-3">
+            <h4 class="text-sm sm:text-base font-bold tracking-tight flex items-center gap-2.5 text-white">
+              <i data-lucide="factory" class="w-4 h-4 text-mint shrink-0"></i>
+              <span>Mill &amp; Research Exposure</span>
+            </h4>
+            <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-white/75">04 Facilities</span>
+          </div>
+          <ul class="p-6 divide-y divide-line/70 text-sm text-body">
+            <li class="flex items-start gap-3.5 py-3 first:pt-0 last:pb-0"><span class="text-kds font-mono text-xs font-semibold mt-0.5 shrink-0">01</span><span class="leading-relaxed"><strong class="text-ink font-semibold">KDS Textile Mills Ltd. (Unit 2), Chattogram</strong> — <span class="text-muted">2-Month Industrial Internship</span></span></li>
+            <li class="flex items-start gap-3.5 py-3 first:pt-0 last:pb-0"><span class="text-kds font-mono text-xs font-semibold mt-0.5 shrink-0">02</span><span class="leading-relaxed"><strong class="text-ink font-semibold">Akij Textile Mills</strong> — <span class="text-muted">Jashore</span></span></li>
+            <li class="flex items-start gap-3.5 py-3 first:pt-0 last:pb-0"><span class="text-kds font-mono text-xs font-semibold mt-0.5 shrink-0">03</span><span class="leading-relaxed"><strong class="text-ink font-semibold">Bangladesh Sericulture Research &amp; Training Institute</strong> — <span class="text-muted">Rajshahi</span></span></li>
+            <li class="flex items-start gap-3.5 py-3 first:pt-0 last:pb-0"><span class="text-kds font-mono text-xs font-semibold mt-0.5 shrink-0">04</span><span class="leading-relaxed"><strong class="text-ink font-semibold">Akij Textile Mills</strong> — <span class="text-muted">Glora, Manikganj</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER (Deepest KDS Emerald Green + Crisp White) -->
+  <footer id="schedule" class="bg-kdsDark text-white pt-14 sm:pt-20 lg:pt-24 pb-12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+      <div class="reveal bg-[#F2F1EC] border border-white/20 rounded-3xl p-8 sm:p-12 md:p-14 text-center max-w-4xl mx-auto mb-14 shadow-2xl shadow-black/20">
+        <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#5C6661] font-semibold mb-3">Ready to Contribute</p>
+        <h2 class="text-3xl sm:text-5xl font-bold text-ink tracking-[-0.025em] mb-4">
+          Let's discuss a full-time opportunity.
+        </h2>
+        <p class="text-[#4B5550] text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
+          Hiring for Textile Engineering, Production, Dyeing, Finishing, or Quality Assurance? Schedule a 30-minute call on Calendly or copy my email below.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="https://calendly.com/joynal-services/30min" target="_blank" rel="noreferrer" class="magnetic w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-kds hover:bg-kdsDark text-white font-semibold text-sm sm:text-base transition-colors shadow-lg shadow-kds/25">
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+            <span>Schedule an Interview</span>
+          </a>
+          <button id="copy-email-btn" type="button" class="magnetic w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-white border border-line hover:border-kds hover:text-kds text-ink font-semibold text-sm sm:text-base transition-colors">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Copy Email Address</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 py-10 border-y border-white/15 text-sm">
+        <a href="mailto:joynal.services@gmail.com" class="group block">
+          <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-white/55 mb-1.5">Email</p>
+          <p class="text-white group-hover:text-mint transition-colors font-semibold break-all">joynal.services@gmail.com</p>
+        </a>
+        <a href="https://wa.me/8801995047930" target="_blank" rel="noreferrer" class="group block">
+          <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-white/55 mb-1.5">Phone / WhatsApp</p>
+          <p class="text-white group-hover:text-mint transition-colors font-semibold inline-flex items-center gap-1.5">
+            <span>+880 1995-047930</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-70"></i>
+          </p>
+        </a>
+        <a href="https://www.linkedin.com/in/mohammad-joynal-abedin/" target="_blank" rel="noreferrer" class="group block">
+          <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-white/55 mb-1.5">LinkedIn</p>
+          <p class="text-white group-hover:text-mint transition-colors font-semibold inline-flex items-center gap-1.5">
+            <span>Mohammad Joynal Abedin</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-70"></i>
+          </p>
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Chandgaon%2C+Chattogram" target="_blank" rel="noreferrer" class="group block">
+          <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-white/55 mb-1.5">Location</p>
+          <p class="text-white group-hover:text-mint transition-colors font-semibold">Chandgaon, Chattogram</p>
+        </a>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-white/55">
+        <p>&copy; 2026 Mohammad Joynal Abedin. All rights reserved.</p>
+        <p>Textile Engineering · Quality Assurance · Digital Systems</p>
+      </div>
+
+    </div>
+  </footer>
+
+</div>
+
+<!-- Back to Top -->
+<button id="back-to-top" type="button" aria-label="Back to top" class="back-to-top fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 w-11 h-11 rounded-full bg-kds hover:bg-kdsDark text-white border border-white/20 shadow-lg flex items-center justify-center">
+  <i data-lucide="arrow-up" class="w-4 h-4"></i>
+</button>
+
+<!-- Toast Notification -->
+<div id="toast-banner" role="status" aria-live="polite" class="toast-banner fixed bottom-6 left-1/2 z-50 px-5 py-3 rounded-full bg-kdsDark border border-white/20 text-white text-xs sm:text-sm font-medium shadow-2xl flex items-center gap-2.5 whitespace-nowrap">
+  <i data-lucide="check" class="w-4 h-4 text-[#6EE7B7]"></i>
+  <span id="toast-text">Copied to clipboard</span>
+</div>
+
+<script>
+  // Safely initialize Lucide icons without ever blocking the page if CDN is slow/offline
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    try { window.lucide.createIcons(); } catch (e) {}
+  }
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const supportsHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const isSmallMobile = window.innerWidth < 640;
+
+  // 1. Enable progressive animations safely & trigger Hero reveal immediately
+  if (!reduceMotion && !isSmallMobile) {
+    document.body.classList.add('js-anim');
+    requestAnimationFrame(() => {
+      document.body.classList.add('hero-ready');
+      document.querySelectorAll('.hero-stagger').forEach(el => el.classList.add('is-in'));
+    });
+  } else {
+    // On small mobile screens or reduced motion, keep hero & content immediately visible with zero delay
+    document.body.classList.add('hero-ready');
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'));
+  }
+
+  // 2. Dynamic Hero Role Ticker
+  const tickerItems = Array.from(document.querySelectorAll('.role-ticker-item'));
+  if (!reduceMotion && tickerItems.length > 1) {
+    let idx = 0;
+    setInterval(() => {
+      const prev = tickerItems[idx];
+      idx = (idx + 1) % tickerItems.length;
+      const next = tickerItems[idx];
+      prev.classList.remove('is-current');
+      prev.classList.add('is-exit');
+      next.classList.remove('is-exit');
+      next.classList.add('is-current');
+      setTimeout(() => prev.classList.remove('is-exit'), 620);
+    }, 3400);
+  }
+
+  // 3. Smooth Scroll Reveal + Unhurried Animated Stat Counters
+  function animateCounter(el, delayMs = 0) {
+    const target = parseFloat(el.dataset.target);
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    if (reduceMotion || isNaN(target)) {
+      el.textContent = target.toFixed(decimals);
+      return;
+    }
+    const duration = 1500;
+    el.textContent = (0).toFixed(decimals);
+    setTimeout(() => {
+      const start = performance.now();
+      function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 2.3);
+        el.textContent = (target * eased).toFixed(decimals);
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = target.toFixed(decimals);
+      }
+      requestAnimationFrame(tick);
+    }, delayMs);
+  }
+
+  if (!reduceMotion && !isSmallMobile && 'IntersectionObserver' in window) {
+    const revealIO = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          revealIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.01, rootMargin: '80px 0px 80px 0px' });
+
+    document.querySelectorAll('.reveal:not(.hero-stagger)').forEach(el => revealIO.observe(el));
+
+    // Failsafe: ensure any section above or inside the viewport is never left hidden
+    setTimeout(() => {
+      document.querySelectorAll('.reveal:not(.is-in)').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 120) el.classList.add('is-in');
+      });
+    }, 900);
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'));
+  }
+
+  // Dedicated smooth counter observer so numbers visibly count up on scroll (desktop & mobile)
+  const counters = Array.from(document.querySelectorAll('.count-up'));
+  if (!reduceMotion && counters.length && 'IntersectionObserver' in window) {
+    const counterIO = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          if (!el.dataset.counted) {
+            el.dataset.counted = '1';
+            const idx = counters.indexOf(el);
+            animateCounter(el, Math.max(0, idx) * 100);
+          }
+          counterIO.unobserve(el);
+        }
+      });
+    }, { threshold: 0.25 });
+    counters.forEach(c => counterIO.observe(c));
+  }
+
+  // 4. Scroll progress, sticky nav, back-to-top
+  const progressBar = document.getElementById('scroll-progress');
+  const siteNav = document.getElementById('site-nav');
+  const backToTop = document.getElementById('back-to-top');
+  let ticking = false;
+
+  function onScroll() {
+    const y = window.scrollY || document.documentElement.scrollTop;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = h > 0 ? Math.min(Math.max(y / h, 0), 1) : 0;
+    if (progressBar) progressBar.style.transform = `scaleX(${pct})`;
+    if (siteNav) siteNav.classList.toggle('is-scrolled', y > 20);
+    if (backToTop) backToTop.classList.toggle('is-visible', y > 480);
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(onScroll);
+      ticking = true;
+    }
+  }, { passive: true });
+  onScroll();
+
+  if (backToTop) {
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  // 5. Active Nav Link on Scroll
+  const navLinks = document.querySelectorAll('.nav-link[data-nav]');
+  const sections = ['work', 'research', 'capabilities', 'leadership', 'video-portfolio', 'education']
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && sections.length) {
+    const navIO = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach(a => a.classList.toggle('is-active', a.dataset.nav === id));
+        }
+      });
+    }, { rootMargin: '-32% 0px -58% 0px', threshold: 0 });
+    sections.forEach(s => navIO.observe(s));
+  }
+
+  // 6. Mobile Drawer
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  function setMobile(open) {
+    if (!mobileDrawer || !mobileBtn) return;
+    mobileDrawer.classList.toggle('is-open', open);
+    mobileBtn.setAttribute('aria-expanded', String(open));
+    if (iconOpen) iconOpen.classList.toggle('hidden', open);
+    if (iconClose) iconClose.classList.toggle('hidden', !open);
+  }
+
+  if (mobileBtn && mobileDrawer) {
+    mobileBtn.addEventListener('click', () => setMobile(!mobileDrawer.classList.contains('is-open')));
+    document.querySelectorAll('.mobile-nav-link').forEach(a => a.addEventListener('click', () => setMobile(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileDrawer.classList.contains('is-open')) setMobile(false);
+    });
+  }
+
+  // 7. KDS Textile Mills Merged Rotation & QA Explorer
+  const kdsData = {
+    all: {
+      bullets: [
+        'Completed hands-on rotations across Knitting, Dyeing & Lab, All-Over Printing (AOP), Finishing, and QA in a 100% export-oriented knit composite facility.',
+        'Observed circular knitting (Single & Double Jersey), lab-to-bulk reactive/disperse dyeing workflows, and rotary AOP operations with a focus on process control and defect minimization.',
+        'Gained practical exposure to open-width finishing (Slitting, Stenter, Compactor) for GSM, dia, and shrinkage control.',
+        'Practiced ISO/AATCC color fastness (Washing, Water, Perspiration, Rubbing), fabric pH testing, and 4-Point System (ASTM D5430) quality inspection for international buyers.'
+      ],
+      tags: ['Single & Double Jersey', 'Reactive & Disperse Dyeing', 'Rotary AOP', 'Slitting · Stenter · Compactor', 'ISO/AATCC Fastness', 'Fabric pH', 'ASTM D5430 4-Point']
+    },
+    knitting: {
+      bullets: [
+        'Observed circular knitting (Single & Double Jersey) operations in high-volume export production.',
+        'Focused on process control and early defect minimization prior to wet processing.'
+      ],
+      tags: ['Circular Knitting', 'Single Jersey', 'Double Jersey', 'Process Control', 'Defect Minimization']
+    },
+    dyeing: {
+      bullets: [
+        'Observed lab-to-bulk reactive and disperse dyeing workflows across cotton and blended knit lots.',
+        'Followed shade reproducibility practices and dye-house process controls to minimize batch variation.'
+      ],
+      tags: ['Lab-to-Bulk', 'Reactive Dyeing', 'Disperse Dyeing', 'Shade Consistency']
+    },
+    aop: {
+      bullets: [
+        'Observed rotary All-Over Printing (AOP) operations on continuous export production lines.',
+        'Monitored registration consistency, print clarity, and defect minimization.'
+      ],
+      tags: ['Rotary AOP', 'Print Control', 'Defect Minimization']
+    },
+    finishing: {
+      bullets: [
+        'Gained practical exposure to open-width finishing machinery: Slitting, Stenter, and Compactor.',
+        'Observed target parameter control for finished GSM, fabric dia, and dimensional shrinkage.'
+      ],
+      tags: ['Slitting', 'Stenter', 'Compactor', 'GSM Control', 'Dia & Shrinkage']
+    },
+    qa: {
+      bullets: [
+        'Practiced ISO/AATCC color fastness testing: Washing, Water, Perspiration, and Rubbing.',
+        'Performed fabric pH testing and 4-Point System (ASTM D5430) quality inspection for international buyers.'
+      ],
+      tags: ['ISO / AATCC Fastness', 'Washing · Water · Sweat · Rub', 'Fabric pH Testing', 'ASTM D5430 4-Point']
+    }
+  };
+
+  const kdsPanel = document.getElementById('kds-panel');
+  const kdsTabs = document.querySelectorAll('.kds-tab');
+
+  function renderKds(key) {
+    const item = kdsData[key] || kdsData.all;
+    kdsPanel.innerHTML = `
+      <div class="panel-animate">
+        <ul class="space-y-3 text-sm sm:text-[15px] text-body leading-relaxed mb-6">
+          ${item.bullets.map(b => `<li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-kds shrink-0 mt-2"></span><span>${b}</span></li>`).join('')}
+        </ul>
+        <div class="flex flex-wrap gap-2 pt-4 border-t border-line">
+          ${item.tags.map(t => `<span class="px-3 py-1 rounded-full bg-mint text-kds font-mono text-[11px] font-medium">${t}</span>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  kdsTabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      kdsTabs.forEach(b => {
+        b.classList.remove('is-selected');
+        b.classList.add('bg-cream', 'text-body');
+      });
+      btn.classList.add('is-selected');
+      btn.classList.remove('bg-cream', 'text-body');
+      renderKds(btn.dataset.kds);
+    });
+  });
+  renderKds('all');
+
+  // 8. Interactive B.Sc. Thesis Data Explorer
+  const thesisPanel = document.getElementById('thesis-panel');
+  const thesisTabs = document.querySelectorAll('.thesis-tab');
+  let activeIsoTest = 'rubbing';
+
+  const isoMatrixData = {
+    rubbing: {
+      label: 'Rubbing Fastness (ISO 105-X12:2016)',
+      note: 'All 4 samples scored Grade 4-5 dry rubbing; only S4 (Baking Soda) maintained Grade 4-5 in wet rubbing.',
+      rows: [
+        { sample: 'S4 · Baking Soda', metric: 'Dry 4-5 / Wet 4-5', score: 4.5, accent: 'bg-kds' },
+        { sample: 'S2 · Potash Alum', metric: 'Dry 4-5 / Wet 4', score: 4.25, accent: 'bg-kdsLight' },
+        { sample: 'S1 · Normal (Control)', metric: 'Dry 4-5 / Wet 4', score: 4.25, accent: 'bg-kds/65' },
+        { sample: 'S3 · Lemon Juice', metric: 'Dry 4-5 / Wet 4', score: 4.25, accent: 'bg-muted/70' }
+      ]
+    },
+    water: {
+      label: 'Water Fastness (BS EN ISO 105-E01:2013)',
+      note: 'All swatches held Grade 4-5 shade change. S4 achieved the lowest Di-Acetate staining (3-4 vs. 2 for S3).',
+      rows: [
+        { sample: 'S4 · Baking Soda', metric: 'Shade 4-5 · Acetate 3-4 · Cotton 2-3', score: 3.6, accent: 'bg-kds' },
+        { sample: 'S2 · Potash Alum', metric: 'Shade 4-5 · Acetate 2-3 · Cotton 2-3', score: 3.1, accent: 'bg-kdsLight' },
+        { sample: 'S1 · Normal (Control)', metric: 'Shade 4-5 · Acetate 2-3 · Cotton 2-3', score: 3.1, accent: 'bg-kds/65' },
+        { sample: 'S3 · Lemon Juice', metric: 'Shade 4-5 · Acetate 2 · Cotton 2', score: 2.5, accent: 'bg-muted/70' }
+      ]
+    },
+    perspiration: {
+      label: 'Acidic & Alkaline Perspiration (ISO 105-E04:2013)',
+      note: 'S4 led staining resistance in both acid (3 to 3-4) and alkaline sweat (3). Alum dropped to Grade 2 in alkaline sweat.',
+      rows: [
+        { sample: 'S4 · Baking Soda', metric: 'Acid Cotton 3 · Alkaline Cotton 3', score: 3.3, accent: 'bg-kds' },
+        { sample: 'S2 · Potash Alum', metric: 'Acid Cotton 2-3 · Alkaline Cotton 2', score: 2.5, accent: 'bg-kdsLight' },
+        { sample: 'S1 · Normal (Control)', metric: 'Acid Cotton 2 · Alkaline Cotton 2-3', score: 2.4, accent: 'bg-kds/65' },
+        { sample: 'S3 · Lemon Juice', metric: 'Acid Cotton 2 · Alkaline Cotton 2-3', score: 2.2, accent: 'bg-muted/70' }
+      ]
+    },
+    washing: {
+      label: 'Washing Fastness (ISO 105-C10 Mod., 40°C)',
+      note: 'Hot alkaline soap caused noticeable fading (Shade Change Grade 1-2 across all samples), while staining stayed 3–4.5.',
+      rows: [
+        { sample: 'S4 · Baking Soda', metric: 'Shade 1-2 · Nylon 4-5 · Cotton 3-4', score: 1.5, accent: 'bg-kds' },
+        { sample: 'S2 · Potash Alum', metric: 'Shade 1-2 · Nylon 4 · Cotton 3-4', score: 1.5, accent: 'bg-kdsLight' },
+        { sample: 'S1 · Normal (Control)', metric: 'Shade 1-2 · Nylon 4 · Cotton 3-4', score: 1.5, accent: 'bg-kds/65' },
+        { sample: 'S3 · Lemon Juice', metric: 'Shade 1-2 · Nylon 3-4 · Cotton 3', score: 1.3, accent: 'bg-muted/70' }
+      ]
+    }
+  };
+
+  function renderThesis(view) {
+    if (view === 'ranking') {
+      const ranks = [
+        { rank: '1st', name: 'S4 · Baking Soda (NaHCO₃)', strength: 'Best wet rubbing (4-5), lowest staining in water (Di-Acetate 3-4) & acid/alkaline sweat (3 to 3-4).', limit: 'Low hot-soap wash shade change (1-2); shifts hue toward orange-red.' },
+        { rank: '2nd', name: 'S2 · Potash Alum', strength: 'Preserves bright golden-yellow shade; improves acid sweat staining (2-3) over control; strong rubbing (4-5 / 4).', limit: 'Alkaline sweat staining drops to 2; low hot-soap wash shade change (1-2).' },
+        { rank: '3rd', name: 'S1 · Normal (No Mordant)', strength: 'Zero chemical cost; strong dry/wet rubbing (4-5 / 4); slightly better water/alkaline staining than Lemon.', limit: 'Poor acid perspiration staining (2); low hot-soap wash shade change (1-2).' },
+        { rank: '4th', name: 'S3 · Lemon Juice', strength: '100% plant-derived bio-modifier; good dry/wet rubbing (4-5 / 4) and water/sweat shade stability (4-5).', limit: 'Weakest wash performance and highest staining in water & acid sweat (2).' }
+      ];
+      thesisPanel.innerHTML = `
+        <div class="panel-animate space-y-3">
+          ${ranks.map((r, i) => `
+            <div class="p-4 rounded-2xl bg-ivory border ${i === 0 ? 'border-kds/40 shadow-sm' : 'border-line'}">
+              <div class="flex items-center justify-between gap-3 mb-1.5">
+                <p class="font-bold text-sm text-ink">${r.name}</p>
+                <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${i === 0 ? 'bg-kds text-white' : 'bg-mint text-kds'}">${r.rank}</span>
+              </div>
+              <p class="text-xs text-body leading-relaxed"><strong class="text-ink font-semibold">Strength:</strong> ${r.strength}</p>
+              <p class="text-xs text-muted leading-relaxed mt-1"><strong class="text-body font-medium">Limitation:</strong> ${r.limit}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else if (view === 'matrix') {
+      const test = isoMatrixData[activeIsoTest] || isoMatrixData.rubbing;
+      thesisPanel.innerHTML = `
+        <div class="panel-animate">
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            ${Object.keys(isoMatrixData).map(k => `
+              <button type="button" class="iso-sub-btn px-3.5 py-1.5 rounded-full text-xs font-semibold capitalize border transition-colors ${k === activeIsoTest ? 'bg-kds text-white border-kds' : 'bg-ivory text-body border-line hover:border-kds'}" data-iso="${k}">
+                ${k}
+              </button>
+            `).join('')}
+          </div>
+          <div class="p-5 rounded-2xl bg-ivory border border-line">
+            <p class="font-mono text-xs text-kds font-semibold mb-1">${test.label}</p>
+            <p class="text-xs text-muted mb-4 leading-relaxed">${test.note}</p>
+            <div class="space-y-3.5">
+              ${test.rows.map(row => `
+                <div>
+                  <div class="flex justify-between items-baseline text-xs mb-1.5 gap-2">
+                    <span class="font-semibold text-ink">${row.sample}</span>
+                    <span class="font-mono text-[11px] text-body">${row.metric}</span>
+                  </div>
+                  <div class="h-2.5 w-full rounded-full bg-mint overflow-hidden">
+                    <div class="meter-fill h-full rounded-full ${row.accent}" style="width: ${(row.score / 5) * 100}%"></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <p class="font-mono text-[10px] text-muted mt-4">ISO Grey Scale: 1 (Severe Fading/Staining) → 5 (No Visible Change)</p>
+          </div>
+        </div>
+      `;
+      thesisPanel.querySelectorAll('.iso-sub-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeIsoTest = btn.dataset.iso;
+          renderThesis('matrix');
+        });
+      });
+    } else if (view === 'recipes') {
+      thesisPanel.innerHTML = `
+        <div class="panel-animate space-y-3">
+          <div class="p-4 rounded-2xl bg-ivory border border-line">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-kds font-semibold mb-1.5">Shared Turmeric Stock (All 4 Samples)</p>
+            <p class="text-xs sm:text-sm text-body leading-relaxed">8.0 g turmeric powder + 800 mL water + 2.0 mL non-ionic wetting agent (10 g/L · 20% owf · 1:20 LR). Heated at 70°C for 20 min, double-filtered through muslin &amp; filter paper.</p>
+          </div>
+          <div class="overflow-x-auto rounded-2xl border border-line bg-ivory">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-kds text-white font-mono text-[10px] uppercase tracking-wider">
+                <tr>
+                  <th class="px-3.5 py-2.5">Sample</th>
+                  <th class="px-3.5 py-2.5">Agent</th>
+                  <th class="px-3.5 py-2.5">Protocol</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-line text-body">
+                <tr><td class="px-3.5 py-2.5 font-mono font-semibold text-ink">S1</td><td class="px-3.5 py-2.5">Control</td><td class="px-3.5 py-2.5">No mordant; 70°C × 60 min → cool to 50°C (15 min)</td></tr>
+                <tr><td class="px-3.5 py-2.5 font-mono font-semibold text-ink">S2</td><td class="px-3.5 py-2.5">Potash Alum</td><td class="px-3.5 py-2.5">2 g alum / 200 mL (20% owf) at 60–70°C × 40 min</td></tr>
+                <tr><td class="px-3.5 py-2.5 font-mono font-semibold text-ink">S3</td><td class="px-3.5 py-2.5">Lemon Juice</td><td class="px-3.5 py-2.5">20 mL juice / 180 mL (10% v/v) at 25–30°C × 40 min</td></tr>
+                <tr><td class="px-3.5 py-2.5 font-mono font-semibold text-ink">S4</td><td class="px-3.5 py-2.5">Baking Soda</td><td class="px-3.5 py-2.5">1.0 g NaHCO₃ in 200 mL bath; 70°C × 60 min</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  thesisTabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      thesisTabs.forEach(b => {
+        b.classList.remove('is-selected');
+        b.classList.add('text-body');
+      });
+      btn.classList.add('is-selected');
+      btn.classList.remove('text-body');
+      renderThesis(btn.dataset.thesis);
+    });
+  });
+  renderThesis('ranking');
+
+  // 9. One-click Copy Email
+  const copyBtn = document.getElementById('copy-email-btn');
+  const toastBanner = document.getElementById('toast-banner');
+  const toastText = document.getElementById('toast-text');
+  let toastTimer = null;
+
+  function showToast(msg) {
+    if (!toastBanner || !toastText) return;
+    toastText.textContent = msg;
+    toastBanner.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastBanner.classList.remove('is-visible'), 2500);
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const email = 'joynal.services@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email)
+          .then(() => showToast('Copied: joynal.services@gmail.com'))
+          .catch(() => fallbackCopy(email));
+      } else {
+        fallbackCopy(email);
+      }
+    });
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('Copied: ' + text);
+    } catch (err) {
+      showToast(text);
+    }
+    document.body.removeChild(ta);
+  }
+
+  // 10. Subtle Magnetic Buttons (desktop fine pointer only)
+  if (supportsHover && !reduceMotion) {
+    document.querySelectorAll('.magnetic').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate3d(${x * 0.16}px, ${y * 0.16}px, 0)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'translate3d(0, 0, 0)';
+      });
+    });
+  }
+</script>
+</body>
+</html>
